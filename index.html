@@ -1,0 +1,206 @@
+<!-- 0.1.0 -->
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,200..700;1,200..700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="style.css" />
+		<title>STEM</title>
+		<script src="script.ts" defer></script>
+	</head>
+	<body class="dark-theme">
+		<script type="module" src="renda.ts"></script>
+		<nav>
+			<div class="logo-container">
+				<img src="logo3.png" alt="" />
+				<div class="title-container">
+					<h1 class="fx-neon-text">CLB STEM THTH ĐHSP</h1>
+					<!-- <h2 class="fx-neon-text">Cập nhật: 🐧🎸</h2> -->
+				</div>
+			</div>
+			<div class="btn-container">
+				<button
+					type="button"
+					class="btn btn-primary unselectable pressed"
+					id="home-btn"
+				>
+					Trang chủ
+				</button>
+				<button
+					type="button"
+					class="btn btn-primary unselectable"
+					id="event-btn"
+				>
+					Hoạt động và sự kiện
+				</button>
+				<button
+					type="button"
+					class="btn btn-primary unselectable"
+					id="item-btn"
+				>
+					Sản phẩm kỹ thuật
+				</button>
+				<div class="login-morph" id="login-morph">
+					<button
+						type="button"
+						class="btn btn-primary unselectable"
+						id="login-toggle-btn"
+					>
+						Login
+					</button>
+
+					<form class="login-panel" id="login-form" autocomplete="on">
+						<div class="login-panel-bar">
+							<span id="auth-mode-title">
+								AUTH://MEMBER_LOGIN
+							</span>
+							<button
+								type="button"
+								class="login-close"
+								id="login-close-btn"
+								aria-label="Close login"
+							>
+								✕
+							</button>
+						</div>
+						<div class="login-fields">
+							<input
+								type="email"
+								name="email"
+								placeholder="email@clbstem.vn"
+								required
+							/>
+							<input
+								type="text"
+								name="username"
+								class="register-only-field"
+								placeholder="username (tên hiển thị)"
+								autocomplete="username"
+							/>
+							<input
+								type="password"
+								name="password"
+								placeholder="••••••••"
+								required
+							/>
+							<div class="login-actions">
+								<button
+									type="submit"
+									class="btn btn-primary unselectable"
+									id="auth-submit-btn"
+								>
+									Đăng nhập
+								</button>
+								<button
+									type="button"
+									class="btn btn-outline unselectable"
+									id="signup-btn"
+								>
+									Đăng ký
+								</button>
+							</div>
+						</div>
+						<span class="login-feedback" id="login-feedback"></span>
+					</form>
+				</div>
+			</div>
+		</nav>
+		<main class="main-container" id="main">
+			<section id="home" class="section-container">
+				<div class="layout-container" id="layout">
+					<div class="layout-top">
+						<span class="layout-prompt">SYS://INDEX</span>
+						<h1 class="layout-header">Muc_luc</h1>
+					</div>
+					<div class="layout-nav">
+						<div class="layout-item is-active">
+							<span class="layout-index">01</span>
+							<span class="layout-label">tong_quan</span>
+						</div>
+						<div class="layout-item">
+							<span class="layout-index">02</span>
+							<span class="layout-label">gioi_thieu</span>
+						</div>
+						<div class="layout-item">
+							<span class="layout-index">03</span>
+							<span class="layout-label">hoat_dong_gan_day</span>
+						</div>
+					</div>
+					<div class="layout-spacer"></div>
+				</div>
+				<div class="content-container">
+					<div class="banner-container">
+						<div class="banner-header">
+							<span class="banner-dots">
+								<i></i>
+								<i></i>
+								<i></i>
+							</span>
+							<span class="banner-path">
+								~/clb-stem-thth/welcome.sh
+							</span>
+							<span class="banner-status">● ONLINE</span>
+						</div>
+						<div class="banner-body">
+							<div class="banner-text">
+								<span class="banner-tag">
+									&gt; SYSTEM_INIT // THTH ĐHSP
+								</span>
+								<h1>CLB STEM THTH</h1>
+								<p>
+									Chào mừng bạn đến với không gian chia sẻ
+									kiến thức, dự án và các hoạt động của CLB
+									STEM THTH ĐHSP.
+								</p>
+							</div>
+							<div class="banner-media">
+								<img
+									src="banner.jpeg"
+									alt="CLB STEM THTH ĐHSP"
+								/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section id="event" class="section-container">
+				<h1>222</h1>
+				<p>
+					Lorem ipsum dolor sit amet consectetur adipiscing elit.
+					Quisque faucibus ex sapien vitae pellentesque sem placerat.
+					In id cursus mi pretium tellus duis convallis. Tempus leo eu
+					aenean sed diam urna tempor. Pulvinar vivamus fringilla
+					lacus nec metus bibendum egestas. Iaculis massa nisl
+					malesuada lacinia integer nunc posuere. Ut hendrerit semper
+					vel class aptent taciti sociosqu. Ad litora torquent per
+					conubia nostra inceptos himenaeos.
+				</p>
+			</section>
+			<section id="item" class="section-container">
+				<h1>333</h1>
+				<p>
+					Lorem ipsum dolor sit amet consectetur adipiscing elit.
+					Quisque faucibus ex sapien vitae pellentesque sem placerat.
+					In id cursus mi pretium tellus duis convallis. Tempus leo eu
+					aenean sed diam urna tempor. Pulvinar vivamus fringilla
+					lacus nec metus bibendum egestas. Iaculis massa nisl
+					malesuada lacinia integer nunc posuere. Ut hendrerit semper
+					vel class aptent taciti sociosqu. Ad litora torquent per
+					conubia nostra inceptos himenaeos.
+				</p>
+			</section>
+		</main>
+	</body>
+</html>
+
+<!--🐧🎸-->
