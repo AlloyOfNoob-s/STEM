@@ -1,0 +1,719 @@
+/* ---- SETTING ---- */
+:root {
+	--blue-darkest: #030c33;
+	--blue-primary: #132ad4;
+	--blue-soft: rgb(107, 135, 255);
+	--blue-lightest: #a4c8ff;
+
+	--bg-main: #f4f7ff;
+	--bg-card: #ffffff;
+	--bg-accent: var(--blue-lightest);
+
+	--color-primary: var(--blue-primary);
+	--color-primary-hover: var(--blue-darkest);
+
+	--text-main: var(--blue-darkest);
+	--text-muted: var(--blue-primary);
+	--border-color: #d1ddff;
+
+	--radius: 8px;
+}
+
+/* ---- TOOLS (EMPTY 🐧) ---- */
+
+/* ---- GENERIC (EMPTY 🐧) ---- */
+
+/* --- ELEMENTS ---- */
+body.dark-theme {
+	--bg-main: var(--blue-darkest);
+	--bg-card: #081548;
+	--bg-accent: #112170;
+
+	--color-primary: var(--blue-soft);
+	--color-primary-hover: var(--blue-lightest);
+
+	--text-main: #ffffff;
+	--text-muted: var(--blue-lightest);
+	--border-color: #1c2e7a;
+}
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	font-family: "Cascadia Code", monospace;
+	font-optical-sizing: auto;
+	font-weight: 200;
+	font-style: normal;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	background-color: var(--bg-main);
+	height: 100vh;
+	overflow-x: hidden;
+	overflow-y: hidden;
+}
+
+nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	padding: 1rem 1rem;
+	gap: 1rem;
+	background-color: var(--bg-main);
+	border-bottom: 4px solid var(--border-color);
+}
+
+/* ---- Objects ---- */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.5rem 1rem;
+	margin: 0rem 0.5rem;
+	border-radius: var(--radius);
+	border: 3px solid var(--border-color);
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	font-size: 0.95rem;
+}
+
+.btn-primary {
+	background-color: var(--color-primary);
+	box-shadow: 0rem 0.3rem var(--border-color);
+	color: var(--text-main);
+	transition:
+		background-color 0.4s cubic-bezier(0.075, 0.82, 0.165, 1),
+		transform 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5),
+		box-shadow 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5);
+}
+
+.btn-primary:hover {
+	background-color: var(--color-primary-hover);
+	transition:
+		background-color 0.4s cubic-bezier(0.075, 0.82, 0.165, 1),
+		transform 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5),
+		box-shadow 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5);
+}
+
+.btn-primary:active {
+	transform: translateY(0.3rem);
+	box-shadow: 0rem 0rem var(--border-color);
+	transition:
+		transform 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5),
+		box-shadow 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5);
+}
+
+.btn-outline {
+	background-color: var(--bg-card);
+	border-color: var(--color-primary);
+	box-shadow: 0rem 0.3rem var(--border-color);
+	color: var(--text-main);
+	transition:
+		background-color 0.4s cubic-bezier(0.075, 0.82, 0.165, 1),
+		border-color 0.4s cubic-bezier(0.075, 0.82, 0.165, 1),
+		color 0.4s cubic-bezier(0.075, 0.82, 0.165, 1),
+		transform 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5),
+		box-shadow 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5);
+}
+
+.btn-outline:hover {
+	background-color: var(--bg-accent);
+	border-color: var(--color-primary-hover);
+	box-shadow:
+		0rem 0.3rem var(--color-primary),
+		0 0 12px rgba(107, 135, 255, 0.3);
+	transition:
+		background-color 0.4s cubic-bezier(0.075, 0.82, 0.165, 1),
+		border-color 0.4s cubic-bezier(0.075, 0.82, 0.165, 1),
+		color 0.4s cubic-bezier(0.075, 0.82, 0.165, 1),
+		transform 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5),
+		box-shadow 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5);
+}
+
+.btn-outline:active {
+	transform: translateY(0.3rem);
+	box-shadow: 0rem 0rem var(--border-color);
+	transition:
+		transform 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5),
+		box-shadow 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5);
+}
+
+.login-morph {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+/* Keep the Login button visible and pressed-in while the dropdown is open */
+.login-morph.is-open #login-toggle-btn {
+	background-color: var(--color-primary-hover);
+	transform: translateY(0.15rem);
+	box-shadow: 0rem 0.15rem var(--border-color);
+}
+
+.login-panel {
+	position: absolute;
+	top: calc(100% + 1.15rem);
+	right: 0;
+	width: 310px;
+	z-index: 100;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	padding: 0.95rem 1rem;
+	background: linear-gradient(
+		160deg,
+		var(--bg-card) 0%,
+		rgba(3, 12, 51, 0.96) 100%
+	);
+	border: 2px solid var(--color-primary);
+	border-radius: var(--radius);
+	box-shadow:
+		0 16px 36px rgba(0, 0, 0, 0.55),
+		0 0 22px rgba(107, 135, 255, 0.28),
+		inset 0 0 14px rgba(107, 135, 255, 0.08);
+	backdrop-filter: blur(10px);
+
+	/* Smooth open & close transition */
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateY(-10px) scale(0.96);
+	transform-origin: top right;
+	transition:
+		opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+		transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+		visibility 0.22s;
+}
+
+/* Little terminal pointer notch connecting to the Login button */
+.login-panel::before {
+	content: "";
+	position: absolute;
+	top: -7px;
+	right: 1.6rem;
+	width: 12px;
+	height: 12px;
+	background-color: var(--bg-card);
+	border-top: 2px solid var(--color-primary);
+	border-left: 2px solid var(--color-primary);
+	transform: rotate(45deg);
+}
+
+.login-morph.is-open .login-panel {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: translateY(0) scale(1);
+}
+
+.login-panel-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	font-family: "Share Tech Mono", monospace;
+	font-size: 0.85rem;
+	letter-spacing: 0.08em;
+	color: var(--color-primary);
+	border-bottom: 1px solid var(--border-color);
+	padding-bottom: 0.45rem;
+}
+
+.login-close {
+	background: transparent;
+	border: none;
+	color: var(--text-muted);
+	cursor: pointer;
+	font-size: 0.95rem;
+	line-height: 1;
+	transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.login-close:hover {
+	color: #ff595e;
+	transform: scale(1.15);
+}
+
+.login-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+}
+
+.login-fields input {
+	width: 100%;
+	padding: 0.55rem 0.75rem;
+	border-radius: var(--radius);
+	border: 2px solid var(--border-color);
+	background-color: rgba(3, 12, 51, 0.75);
+	color: var(--text-main);
+	font-size: 0.9rem;
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-fields input:focus {
+	border-color: var(--color-primary);
+	box-shadow: 0 0 10px rgba(107, 135, 255, 0.25);
+}
+
+.login-actions {
+	display: flex;
+	gap: 0.5rem;
+	margin-top: 0.2rem;
+}
+
+.login-actions .btn {
+	flex: 1;
+	margin: 0;
+	padding: 0.5rem 0.75rem;
+	font-size: 0.85rem;
+}
+
+.login-feedback {
+	font-family: "Share Tech Mono", monospace;
+	font-size: 0.8rem;
+	color: var(--text-muted);
+}
+
+.login-feedback:empty {
+	display: none;
+}
+
+.register-only-field {
+	max-height: 0;
+	opacity: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	border-width: 0;
+	margin-top: -0.6rem;
+	overflow: hidden;
+	pointer-events: none;
+	transform: translateY(-6px);
+	transition:
+		max-height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+		opacity 0.22s ease,
+		padding 0.28s ease,
+		border-width 0.2s ease,
+		margin-top 0.28s ease,
+		transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.login-panel.is-register .register-only-field {
+	max-height: 64px;
+	opacity: 1;
+	padding-top: 0.55rem;
+	padding-bottom: 0.55rem;
+	border-width: 2px;
+	margin-top: 0;
+	pointer-events: auto;
+	transform: translateY(0);
+}
+
+/* ---- COMPONENT ---- */
+.container {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 1rem;
+}
+
+.btn-container {
+	display: flex;
+	gap: 0;
+	border: 2px solid;
+	border-color: var(--border-color);
+	border-radius: var(--radius);
+	background-color: var(--bg-card);
+	padding: 1rem;
+}
+
+.logo-container {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	text-decoration: none;
+}
+
+.logo-container img {
+	max-height: 7.5rem;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+}
+
+.title-container {
+	display: flex;
+	flex-direction: column;
+	/* border: 2px solid;
+  border-color: var(--border-color);
+  border-radius: var(--radius); */
+	gap: 0;
+	padding: 1rem;
+}
+
+.title-container h1 {
+	font-size: 2rem;
+	font-weight: 700;
+	margin: 0;
+}
+
+.title-container h2 {
+	font-size: 1.5rem;
+	font-weight: 300;
+	margin: 0;
+}
+
+.main-container {
+	flex: 1 1 auto;
+	width: 100vw;
+	min-height: 0;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	scroll-snap-type: x mandatory;
+	overflow-x: hidden;
+	overflow-y: hidden;
+}
+
+.section-container {
+	flex: 0 0 100vw;
+	width: 100vw;
+	min-height: 0;
+	display: flex;
+	flex-direction: row;
+	color: var(--text-main);
+	box-sizing: border-box;
+	timeline-scope: --content-scroll;
+}
+
+.layout-container {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+	width: 30%;
+	background: linear-gradient(
+		180deg,
+		rgba(8, 21, 72, 0.72) 0%,
+		var(--bg-main) 100%
+	);
+	border-right: 4px solid var(--border-color);
+}
+
+.layout-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.65rem 1rem;
+	background-color: rgba(3, 12, 51, 0.65);
+	border-bottom: 2px solid var(--border-color);
+	font-family: "Share Tech Mono", monospace;
+}
+
+.layout-prompt {
+	font-size: 0.8rem;
+	letter-spacing: 0.1em;
+	color: var(--color-primary);
+}
+
+.layout-header {
+	font-family: "Share Tech Mono", monospace;
+	font-size: 1.05rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	color: var(--text-main);
+	text-align: right;
+	margin: 0;
+	padding: 0;
+	border: none;
+}
+
+.layout-nav {
+	display: flex;
+	flex-direction: column;
+}
+
+.layout-item {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.65rem 1rem;
+	border-bottom: 2px solid var(--border-color);
+	background-color: transparent;
+	font-family: "Share Tech Mono", monospace;
+	font-size: 1rem;
+	letter-spacing: 0.05em;
+	color: var(--text-muted);
+	transition:
+		background-color 0.2s ease,
+		color 0.2s ease,
+		padding-left 0.2s ease;
+}
+
+.layout-item:hover {
+	background-color: rgba(107, 135, 255, 0.12);
+	color: var(--text-main);
+	padding-left: 1.3rem;
+}
+
+.layout-item.is-active {
+	background-color: var(--bg-accent);
+	color: var(--text-main);
+	box-shadow: inset 4px 0 0 var(--color-primary);
+}
+
+.layout-index {
+	color: var(--color-primary);
+	font-weight: 600;
+}
+
+.layout-label {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.content-container {
+	display: flex;
+	flex-direction: column;
+	width: 70%;
+	min-height: 0;
+	height: 100%;
+	overflow-y: scroll;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	scroll-timeline-name: --content-scroll;
+	scroll-timeline-axis: block;
+}
+
+.banner-container {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	margin: 1.5rem 2rem;
+	background: linear-gradient(
+		145deg,
+		var(--bg-card) 0%,
+		rgba(17, 33, 112, 0.55) 100%
+	);
+	border: 2px solid var(--border-color);
+	border-radius: var(--radius);
+	box-shadow:
+		0 10px 30px rgba(0, 0, 0, 0.35),
+		inset 0 0 24px rgba(107, 135, 255, 0.08);
+	overflow: hidden;
+}
+
+.banner-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.65rem 1.25rem;
+	background-color: rgba(3, 12, 51, 0.65);
+	border-bottom: 2px solid var(--border-color);
+	font-family: "Share Tech Mono", monospace;
+	font-size: 0.9rem;
+	color: var(--text-muted);
+}
+
+.banner-dots {
+	display: flex;
+	gap: 0.45rem;
+}
+
+.banner-dots i {
+	display: block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background-color: var(--border-color);
+}
+
+.banner-dots i:first-child {
+	background-color: #ff595e;
+}
+.banner-dots i:nth-child(2) {
+	background-color: #ffca3a;
+}
+.banner-dots i:last-child {
+	background-color: #8ac926;
+}
+
+.banner-status {
+	color: #8ac926;
+	letter-spacing: 0.08em;
+}
+
+.banner-body {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	padding: 2rem;
+}
+
+.banner-text {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 0.75rem;
+}
+
+.banner-tag {
+	font-family: "Share Tech Mono", monospace;
+	font-size: 0.95rem;
+	letter-spacing: 0.14em;
+	color: var(--color-primary);
+	padding: 0.25rem 0.75rem;
+	border: 1px solid var(--border-color);
+	border-radius: 999px;
+	background-color: rgba(107, 135, 255, 0.1);
+}
+
+.banner-container h1 {
+	font-family: "Share Tech Mono", monospace;
+	font-size: clamp(2.2rem, 4vw, 3.5rem);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	color: var(--text-main);
+	text-shadow: 0 0 18px rgba(107, 135, 255, 0.45);
+	margin: 0;
+}
+
+.banner-container p {
+	max-width: 62ch;
+	font-size: 1.15rem;
+	line-height: 1.65;
+	color: var(--text-muted);
+	font-weight: 300;
+	margin: 0;
+}
+
+.banner-media {
+	position: relative;
+	width: 100%;
+	border-radius: var(--radius);
+	border: 2px solid var(--border-color);
+	overflow: hidden;
+	box-shadow: 0 0 20px rgba(107, 135, 255, 0.18);
+}
+
+.banner-media img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 21 / 9;
+	object-fit: cover;
+	object-position: center;
+}
+/* ---- UTILITY ---- */
+.fx-neon-text {
+	font:
+		600 32px/1.1 "JetBrains Mono",
+		monospace;
+	letter-spacing: 0.14em;
+	color: var(--text-main);
+	animation: fx-neon-text 3.2s linear infinite;
+}
+@keyframes fx-neon-text {
+	0%,
+	18%,
+	21%,
+	24%,
+	100% {
+		opacity: 1;
+		text-shadow:
+			0 0 4px var(--text-main),
+			0 0 11px var(--color-primary),
+			0 0 24px var(--color-primary),
+			0 0 48px var(--color-primary);
+	}
+	19%,
+	22%,
+	62% {
+		opacity: 0.35;
+		text-shadow: none;
+	}
+	63%,
+	64.5% {
+		opacity: 0.6;
+		text-shadow: 0 0 4px var(--color-primary);
+	}
+}
+
+.fx-neon-border {
+	border-color: var(--text-main);
+	animation: fx-neon-border 3.2s linear infinite;
+}
+@keyframes fx-neon-border {
+	0%,
+	18%,
+	21%,
+	24%,
+	100% {
+		opacity: 1;
+		box-shadow:
+			inset 0 0 2px var(--text-main),
+			inset 0 0 6px var(--color-primary),
+			inset 0 0 12px var(--color-primary),
+			inset 0 0 25px var(--color-primary),
+			0 0 4px var(--text-main),
+			0 0 11px var(--color-primary),
+			0 0 24px var(--color-primary),
+			0 0 48px var(--color-primary);
+	}
+	19%,
+	22%,
+	62% {
+		opacity: 0.35;
+		box-shadow: none;
+	}
+	63%,
+	64.5% {
+		opacity: 0.6;
+		box-shadow: inset 0 0 4px var(--color-primary);
+	}
+}
+
+.unselectable {
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+.pressed {
+	transform: translateY(0.15rem);
+	box-shadow: 0rem 0.15rem var(--border-color);
+	transition:
+		transform 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5),
+		box-shadow 0.2s cubic-bezier(0.075, 0.82, 0.165, 1.5);
+}
+
+#renda {
+	flex: 1 1 auto;
+	min-height: 0;
+	width: 100%;
+	height: auto;
+	border-bottom: 4px solid var(--border-color);
+	filter: drop-shadow(0 0 8px rgba(107, 135, 255, 0.35));
+}
+
+.layout-spacer {
+	flex: 0 0 auto;
+	width: 100%;
+	height: 0vh;
+}
