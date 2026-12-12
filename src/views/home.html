@@ -1,0 +1,247 @@
+<div class="layout-container" id="layout">
+	<div class="layout-top">
+		<span class="layout-prompt">SYS://INDEX</span>
+		<h1 class="layout-header">Muc_luc</h1>
+	</div>
+	<div class="layout-nav">
+		<div
+			class="layout-item is-active"
+			role="button"
+			tabindex="0"
+			data-target="home-banner"
+		>
+			<span class="layout-index">01</span>
+			<span class="layout-label">tong_quan</span>
+		</div>
+		<div
+			class="layout-item"
+			role="button"
+			tabindex="0"
+			data-target="recent-events-section"
+		>
+			<span class="layout-index">02</span>
+			<span class="layout-label">hoat_dong_gan_day</span>
+		</div>
+		<div
+			class="layout-item"
+			role="button"
+			tabindex="0"
+			data-target="recent-builds-section"
+		>
+			<span class="layout-index">03</span>
+			<span class="layout-label">san_pham_ky_thuat</span>
+		</div>
+	</div>
+	<div class="layout-spacer"></div>
+</div>
+<div class="content-container">
+	<div class="banner-container" id="home-banner">
+		<div class="banner-header">
+			<span class="banner-dots">
+				<i></i>
+				<i></i>
+				<i></i>
+			</span>
+			<span class="banner-path">~/clb-stem-thth/welcome.sh</span>
+			<span class="banner-status">● ONLINE</span>
+		</div>
+		<div class="banner-body">
+			<div class="banner-text">
+				<span class="banner-tag">
+					&gt; SYSTEM_INIT // THTH ĐHSP
+				</span>
+				<h1>CLB STEM THTH</h1>
+				<p>
+					Chào mừng bạn đến với không gian chia sẻ kiến thức, dự án và
+					các hoạt động của CLB STEM THTH ĐHSP.
+				</p>
+			</div>
+			<div class="banner-media">
+				<img src="/images/banner.jpeg" alt="CLB STEM THTH ĐHSP" />
+			</div>
+		</div>
+	</div>
+	<section
+		class="recent-events-box"
+		id="recent-events-section"
+		aria-label="Hoạt động gần đây"
+	>
+		<div class="recent-events-header">
+			<span class="banner-dots">
+				<i></i>
+				<i></i>
+				<i></i>
+			</span>
+			<span>~/clb-stem-thth/logs/recent_events.log</span>
+			<span class="banner-status">● 3 EVENTS</span>
+		</div>
+		<div class="recent-events-list" id="recent-events-list">
+			<article class="recent-event-item">
+				<div class="recent-event-media">
+					<img
+						src="https://placehold.co/640x320/081548/a4c8ff?text=ROBOTICS+WORKSHOP"
+						alt="Workshop Robotics & Cảm Biến Siêu Âm"
+					/>
+				</div>
+				<div class="recent-event-top">
+					<span>&gt; EVENT // WORKSHOP</span>
+					<time datetime="2026-11-20">2026-11-20</time>
+				</div>
+				<h3>Workshop Robotics &amp; Cảm Biến Siêu Âm</h3>
+				<p>
+					Thực hành lắp ráp khung xe, đọc khoảng cách cảm biến và điều
+					khiển động cơ trực tiếp tại phòng lab CLB.
+				</p>
+				<button
+					type="button"
+					class="btn btn-outline unselectable recent-event-btn"
+					data-slug="robotics-workshop"
+				>
+					Đọc chi tiết
+				</button>
+			</article>
+
+			<article class="recent-event-item">
+				<div class="recent-event-media">
+					<img
+						src="https://placehold.co/640x320/081548/a4c8ff?text=STEM+HACKATHON"
+						alt="STEM Build Sprint: Smart Campus"
+					/>
+				</div>
+				<div class="recent-event-top">
+					<span>&gt; EVENT // HACKATHON</span>
+					<time datetime="2026-11-08">2026-11-08</time>
+				</div>
+				<h3>STEM Build Sprint: Smart Campus</h3>
+				<p>
+					Các nhóm lên ý tưởng và làm prototype giải pháp kỹ thuật hỗ
+					trợ học tập và đời sống trường học.
+				</p>
+				<button
+					type="button"
+					class="btn btn-outline unselectable recent-event-btn"
+					data-slug="stem-hackathon"
+				>
+					Đọc chi tiết
+				</button>
+			</article>
+
+			<article class="recent-event-item">
+				<div class="recent-event-media">
+					<img
+						src="https://placehold.co/640x320/081548/a4c8ff?text=PCB+SOLDERING+LAB"
+						alt="Kỹ Thuật Hàn Linh Kiện & Kiểm Tra Mạch"
+					/>
+				</div>
+				<div class="recent-event-top">
+					<span>&gt; EVENT // LAB</span>
+					<time datetime="2026-10-25">2026-10-25</time>
+				</div>
+				<h3>Kỹ Thuật Hàn Linh Kiện &amp; Kiểm Tra Mạch</h3>
+				<p>
+					Hướng dẫn an toàn phòng lab, hàn mạch gọn sạch và đo kiểm tín
+					hiệu bằng đồng hồ vạn năng.
+				</p>
+				<button
+					type="button"
+					class="btn btn-outline unselectable recent-event-btn"
+					data-slug="pcb-soldering-lab"
+				>
+					Đọc chi tiết
+				</button>
+			</article>
+		</div>
+	</section>
+	<section
+		class="recent-events-box"
+		id="recent-builds-section"
+		aria-label="Sản phẩm kỹ thuật"
+	>
+		<div class="recent-events-header">
+			<span class="banner-dots">
+				<i></i>
+				<i></i>
+				<i></i>
+			</span>
+			<span>~/clb-stem-thth/logs/recent_builds.log</span>
+			<span class="banner-status">● 3 BUILDS</span>
+		</div>
+
+		<div class="recent-events-list" id="recent-items-list">
+			<article class="recent-event-item">
+				<div class="recent-event-media">
+					<img
+						src="https://placehold.co/640x320/081548/a4c8ff?text=LINE+FOLLOWER+V2"
+						alt="Robot Dò Line V2"
+					/>
+				</div>
+				<div class="recent-event-top">
+					<span>&gt; ITEM // ROBOTICS</span>
+					<span class="layout-badge is-live">● V2.1</span>
+				</div>
+				<h3>Robot Dò Line PID V2</h3>
+				<p>
+					Xe dò đường sử dụng mảng cảm biến hồng ngoại, điều khiển PID
+					mượt và khung cắt laser gọn nhẹ.
+				</p>
+				<button
+					type="button"
+					class="btn btn-outline unselectable recent-event-btn"
+					data-slug="line-follower-v2"
+				>
+					Xem sản phẩm
+				</button>
+			</article>
+
+			<article class="recent-event-item">
+				<div class="recent-event-media">
+					<img
+						src="https://placehold.co/640x320/081548/a4c8ff?text=SMART+WEATHER+NODE"
+						alt="Trạm Đo Môi Trường Thông Minh"
+					/>
+				</div>
+				<div class="recent-event-top">
+					<span>&gt; ITEM // IOT</span>
+					<time datetime="2026-11-12">2026-11-12</time>
+				</div>
+				<h3>Trạm Cảm Biến Nhiệt - Ẩm - Ánh Sáng</h3>
+				<p>
+					Bộ thu thập dữ liệu môi trường cho lớp học và vườn thực
+					nghiệm, hiển thị thông số trực quan theo thời gian thực.
+				</p>
+				<button
+					type="button"
+					class="btn btn-outline unselectable recent-event-btn"
+					data-slug="smart-weather-node"
+				>
+					Xem sản phẩm
+				</button>
+			</article>
+
+			<article class="recent-event-item">
+				<div class="recent-event-media">
+					<img
+						src="https://placehold.co/640x320/081548/a4c8ff?text=SOLAR+DESK+LAMP"
+						alt="Đèn Học Năng Lượng Mặt Trời"
+					/>
+				</div>
+				<div class="recent-event-top">
+					<span>&gt; ITEM // ENERGY</span>
+					<time datetime="2026-10-29">2026-10-29</time>
+				</div>
+				<h3>Đèn Bàn Tích Hợp Pin &amp; Sạc Solar</h3>
+				<p>
+					Thiết kế mạch sạc bảo vệ pin an toàn kết hợp điều chỉnh độ
+					sáng nhiều mức cho góc học tập.
+				</p>
+				<button
+					type="button"
+					class="btn btn-outline unselectable recent-event-btn"
+					data-slug="solar-desk-lamp"
+				>
+					Xem sản phẩm
+				</button>
+			</article>
+		</div>
+	</section>
+</div>

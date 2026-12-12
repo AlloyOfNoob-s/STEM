@@ -1,0 +1,218 @@
+.boot-glitch-layer {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1;
+	opacity: 0.22;
+	background:
+		repeating-linear-gradient(
+			180deg,
+			rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.06) 0px,
+			rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.06) 1px,
+			transparent 1px,
+			transparent 4px
+		);
+}
+
+#boot-screen.is-glitching .boot-glitch-layer {
+	opacity: 0.65;
+	animation: boot-scan-jitter 0.22s steps(2, end);
+}
+
+#boot-screen.is-glitching .boot-card {
+	transform: translateX(-2px) skewX(-0.6deg);
+	border-color: var(--blue-lightest, #a4c8ff);
+	box-shadow:
+		3px 0 0 rgba(var(--color-danger-rgb, 255, 89, 94), 0.45),
+		-3px 0 0 rgba(var(--color-info-rgb, 25, 130, 196), 0.55),
+		var(--shadow-card, 0 16px 40px rgba(0, 0, 0, 0.65)),
+		0 0 28px rgba(var(--blue-soft-rgb, 107, 135, 255), 0.35);
+}
+
+#boot-screen.is-locking .boot-card {
+	border-color: var(--color-success, #8ac926);
+	box-shadow:
+		0 0 28px rgba(var(--color-success-rgb, 138, 201, 38), 0.35),
+		var(--shadow-card, 0 16px 40px rgba(0, 0, 0, 0.65));
+	animation: boot-lock-flash 0.28s ease-out;
+}
+
+.boot-card {
+	position: relative;
+	z-index: 2;
+	width: min(480px, 100%);
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	padding: 1.15rem 1.3rem;
+	border-radius: var(--radius, 8px);
+	border: 2px solid var(--color-primary, #6b87ff);
+	background: linear-gradient(
+		160deg,
+		rgba(8, 21, 72, 0.95) 0%,
+		rgba(3, 12, 51, 0.97) 100%
+	);
+	box-shadow:
+		var(--shadow-card, 0 16px 40px rgba(0, 0, 0, 0.55)),
+		0 0 24px rgba(var(--blue-soft-rgb, 107, 135, 255), 0.22);
+	transition:
+		transform 0.12s steps(2, end),
+		border-color var(--duration-fast, 0.2s) ease,
+		box-shadow var(--duration-fast, 0.2s) ease;
+}
+
+.boot-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	font-size: 0.85rem;
+	letter-spacing: 0.08em;
+	color: var(--blue-lightest, #a4c8ff);
+	padding-bottom: 0.5rem;
+	border-bottom: 1px solid var(--border-color, #1c2e7a);
+}
+
+.boot-glitch-title {
+	position: relative;
+	display: inline-block;
+	font-weight: 600;
+}
+
+.boot-glitch-title::before,
+.boot-glitch-title::after {
+	content: attr(data-glitch);
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	opacity: 0;
+}
+
+.boot-glitch-title::before {
+	color: var(--color-danger, #ff595e);
+	z-index: -1;
+}
+
+.boot-glitch-title::after {
+	color: var(--color-info, #1982c4);
+	z-index: -1;
+}
+
+#boot-screen.is-glitching .boot-glitch-title::before {
+	opacity: 0.85;
+	transform: translate(-3px, -1px);
+	animation: boot-rgb-shift-a 0.22s steps(2, end);
+}
+
+#boot-screen.is-glitching .boot-glitch-title::after {
+	opacity: 0.85;
+	transform: translate(3px, 1px);
+	animation: boot-rgb-shift-b 0.22s steps(2, end);
+}
+
+.boot-log {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	min-height: 4.8rem;
+	font-size: 0.8rem;
+	line-height: 1.38;
+	color: var(--text-main, #ffffff);
+}
+
+.boot-log .is-muted {
+	color: var(--text-muted, #a4c8ff);
+}
+
+.boot-log .is-ok {
+	color: var(--color-success, #8ac926);
+}
+
+.boot-bar-track {
+	position: relative;
+	width: 100%;
+	height: 9px;
+	border-radius: 999px;
+	overflow: hidden;
+	background: rgba(3, 12, 51, 0.92);
+	border: 1px solid var(--border-color, #1c2e7a);
+}
+
+.boot-bar-fill {
+	width: 0%;
+	height: 100%;
+	background: linear-gradient(
+		90deg,
+		var(--blue-primary, #132ad4) 0%,
+		var(--blue-soft, #6b87ff) 58%,
+		var(--color-success, #8ac926) 100%
+	);
+	box-shadow: 0 0 12px rgba(var(--blue-soft-rgb, 107, 135, 255), 0.55);
+	transition: width 0.22s ease;
+}
+
+#boot-screen.is-glitching .boot-bar-fill {
+	filter: hue-rotate(25deg) brightness(1.25);
+}
+
+@keyframes boot-scan-jitter {
+	0% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-3px);
+	}
+	100% {
+		transform: translateY(2px);
+	}
+}
+
+@keyframes boot-rgb-shift-a {
+	0% {
+		clip-path: inset(10% 0 65% 0);
+		transform: translate(-4px, -1px);
+	}
+	50% {
+		clip-path: inset(55% 0 15% 0);
+		transform: translate(-2px, 1px);
+	}
+	100% {
+		clip-path: inset(25% 0 40% 0);
+		transform: translate(-3px, 0);
+	}
+}
+
+@keyframes boot-rgb-shift-b {
+	0% {
+		clip-path: inset(60% 0 10% 0);
+		transform: translate(4px, 1px);
+	}
+	50% {
+		clip-path: inset(15% 0 55% 0);
+		transform: translate(2px, -1px);
+	}
+	100% {
+		clip-path: inset(40% 0 25% 0);
+		transform: translate(3px, 0);
+	}
+}
+
+@keyframes boot-lock-flash {
+	0% {
+		filter: brightness(1.35);
+	}
+	100% {
+		filter: brightness(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.boot-glitch-layer,
+	.boot-glitch-title::before,
+	.boot-glitch-title::after,
+	#boot-screen.is-glitching .boot-card,
+	#boot-screen.is-locking .boot-card {
+		animation: none !important;
+		transform: none !important;
+	}
+}

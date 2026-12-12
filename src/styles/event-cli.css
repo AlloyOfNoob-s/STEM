@@ -1,0 +1,536 @@
+.event-section {
+	flex-direction: column;
+	padding: 0.75rem 1.1rem;
+	gap: 0.6rem;
+	overflow-y: auto;
+	scrollbar-width: none;
+	background: linear-gradient(
+		180deg,
+		rgba(8, 21, 72, 0.55) 0%,
+		var(--bg-main) 55%,
+		rgba(3, 12, 51, 0.85) 100%
+	);
+}
+
+.event-section::-webkit-scrollbar {
+	display: none;
+}
+
+.event-command-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.55rem 0.95rem;
+	background: linear-gradient(
+		90deg,
+		rgba(8, 21, 72, 0.92) 0%,
+		rgba(17, 33, 112, 0.48) 100%
+	);
+	border: 2px solid var(--border-color);
+	border-left: 5px solid var(--color-primary);
+	border-radius: var(--radius);
+}
+
+.event-command-title h2 {
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 1.2rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	color: var(--text-main);
+	margin-top: 0.1rem;
+}
+
+.event-command-stats {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.78rem;
+}
+
+.stat-chip {
+	padding: 0.22rem 0.55rem;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	background-color: rgba(3, 12, 51, 0.72);
+	color: var(--text-muted);
+}
+
+.stat-chip.is-accent {
+	color: var(--color-primary-hover);
+}
+
+.event-split-grid {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: 1fr;
+}
+
+.terminal-pane {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	background: linear-gradient(
+		160deg,
+		var(--bg-card) 0%,
+		rgba(3, 12, 51, 0.92) 100%
+	);
+	border: 2px solid var(--border-color);
+	border-radius: var(--radius);
+	box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+	overflow: hidden;
+}
+
+.terminal-pane-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem;
+	padding: 0.5rem 0.9rem;
+	background-color: rgba(3, 12, 51, 0.85);
+	border-bottom: 2px solid var(--border-color);
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.82rem;
+	color: var(--text-muted);
+}
+
+.pane-path {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pane-tag {
+	flex-shrink: 0;
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+	padding: 0.14rem 0.48rem;
+	border-radius: 4px;
+	border: 1px solid var(--border-color);
+	background-color: rgba(var(--blue-soft-rgb, 107, 135, 255), 0.08);
+	color: var(--color-primary);
+}
+
+.pane-tag.is-live {
+	color: var(--color-success, #8ac926);
+	border-color: rgba(var(--color-success-rgb, 138, 201, 38), 0.45);
+}
+
+.cli-quick-cmds {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.38rem 0.8rem;
+	background-color: rgba(3, 12, 51, 0.65);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.cli-chip-btn {
+	background-color: var(--bg-card);
+	border: 2px solid var(--color-primary);
+	box-shadow: 0 0.2rem var(--border-color);
+	border-radius: 4px;
+	padding: 0.16rem 0.48rem;
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.73rem;
+	color: var(--text-main);
+	cursor: pointer;
+	transition:
+		background-color var(--duration-base, 0.4s) var(--ease-smooth, ease),
+		border-color var(--duration-base, 0.4s) var(--ease-smooth, ease),
+		color var(--duration-base, 0.4s) var(--ease-smooth, ease),
+		transform var(--duration-fast, 0.2s) var(--ease-spring, cubic-bezier(0.075, 0.82, 0.165, 1.5)),
+		box-shadow var(--duration-fast, 0.2s) var(--ease-spring, cubic-bezier(0.075, 0.82, 0.165, 1.5));
+}
+
+.cli-chip-btn:hover,
+.cli-chip-btn:focus-visible {
+	background-color: var(--bg-accent);
+	border-color: var(--color-primary-hover);
+	color: var(--text-main);
+	filter: drop-shadow(var(--shadow-glow));
+	box-shadow:
+		0 0.2rem var(--color-primary),
+		0 0 12px rgba(var(--blue-soft-rgb, 107, 135, 255), 0.3);
+	outline: none;
+}
+
+.cli-chip-btn:active {
+	transform: translateY(0.2rem);
+	box-shadow: 0 0 var(--border-color);
+}
+
+.cli-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1.6fr) minmax(230px, 0.8fr);
+	grid-template-rows: auto minmax(0, 1fr);
+	gap: 0.6rem;
+	padding: 0.65rem 0.8rem;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+
+.cli-body::-webkit-scrollbar {
+	display: none;
+}
+
+.cli-output {
+	grid-column: 1 / -1;
+	max-height: 68px;
+	overflow-y: auto;
+	scrollbar-width: none;
+	padding: 0.4rem 0.6rem;
+	border-radius: calc(var(--radius) - 2px);
+	border: 1px solid var(--border-color);
+	background-color: rgba(3, 12, 51, 0.92);
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.74rem;
+	line-height: 1.32;
+	display: flex;
+	flex-direction: column;
+	gap: 0.18rem;
+}
+
+.cli-output::-webkit-scrollbar {
+	display: none;
+}
+
+.cli-line {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	color: var(--text-main);
+	white-space: pre-wrap;
+}
+
+.cli-line.is-system .cli-prefix {
+	color: var(--color-primary);
+}
+
+.cli-line.is-cmd .cli-prefix {
+	color: var(--color-success, #8ac926);
+}
+
+.cli-line.is-error {
+	color: var(--color-danger, #ff595e);
+}
+
+.cli-terminal-pane .log-stream {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 0;
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+
+.cli-terminal-pane .log-stream::-webkit-scrollbar {
+	display: none;
+}
+
+.cli-terminal-pane .log-entry {
+	display: grid;
+	grid-template-columns: 78px minmax(0, 1fr) 98px;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.5rem 0.65rem;
+	background: linear-gradient(
+		120deg,
+		rgba(17, 33, 112, 0.48) 0%,
+		rgba(3, 12, 51, 0.78) 100%
+	);
+	border: 1px solid var(--border-color);
+	border-left: 3px solid var(--color-primary);
+	border-radius: var(--radius);
+	cursor: pointer;
+	transition:
+		background-color 0.18s ease,
+		transform 0.18s ease,
+		border-color 0.18s ease;
+}
+
+.cli-terminal-pane .log-entry:hover {
+	border-color: var(--color-primary);
+	transform: translateX(2px);
+}
+
+.cli-terminal-pane .log-entry.is-selected {
+	border-color: var(--color-primary-hover);
+	background: linear-gradient(
+		120deg,
+		rgba(17, 33, 112, 0.78) 0%,
+		rgba(8, 21, 72, 0.95) 100%
+	);
+}
+
+.log-stamp {
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.18rem;
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.72rem;
+	color: var(--text-muted);
+	border-right: 1px dashed var(--border-color);
+	padding-right: 0.5rem;
+}
+
+.log-code {
+	display: inline-block;
+	width: fit-content;
+	padding: 0.1rem 0.35rem;
+	border-radius: 4px;
+	background-color: rgba(var(--blue-soft-rgb, 107, 135, 255), 0.12);
+	color: var(--color-primary-hover);
+	font-weight: 600;
+}
+
+.log-content {
+	display: flex;
+	flex-direction: column;
+	gap: 0.18rem;
+	min-width: 0;
+}
+
+.log-category {
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.7rem;
+	letter-spacing: 0.08em;
+	color: var(--color-primary);
+}
+
+.log-content h3 {
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.94rem;
+	font-weight: 600;
+	line-height: 1.22;
+	color: var(--text-main);
+}
+
+.log-content p {
+	font-size: 0.8rem;
+	line-height: 1.32;
+	color: var(--text-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.log-footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem;
+	margin-top: 0.12rem;
+	padding-top: 0.25rem;
+	border-top: 1px solid rgba(209, 221, 255, 0.12);
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.72rem;
+	color: var(--text-muted);
+}
+
+.log-link-btn {
+	background-color: var(--bg-card);
+	border: 2px solid var(--color-primary);
+	box-shadow: 0 0.18rem var(--border-color);
+	padding: 0.12rem 0.42rem;
+	border-radius: 4px;
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.73rem;
+	color: var(--text-main);
+	cursor: pointer;
+	transition:
+		background-color var(--duration-base, 0.4s) var(--ease-smooth, ease),
+		border-color var(--duration-base, 0.4s) var(--ease-smooth, ease),
+		color 0.15s ease,
+		transform var(--duration-fast, 0.2s) var(--ease-spring, cubic-bezier(0.075, 0.82, 0.165, 1.5)),
+		box-shadow var(--duration-fast, 0.2s) var(--ease-spring, cubic-bezier(0.075, 0.82, 0.165, 1.5));
+}
+
+.log-link-btn:hover,
+.log-link-btn:focus-visible {
+	background-color: var(--bg-accent);
+	border-color: var(--color-primary-hover);
+	box-shadow: 0 0.18rem var(--color-primary);;
+	color: var(--text-main);
+	filter: drop-shadow(var(--shadow-glow));
+	outline: none;
+}
+
+.log-link-btn:active {
+	transform: translateY(0.18rem);
+	box-shadow: 0 0 var(--border-color);
+}
+
+.cli-terminal-pane .log-media {
+	width: 100%;
+	height: 100%;
+	min-height: 62px;
+	max-height: 70px;
+	border-radius: calc(var(--radius) - 2px);
+	border: 1px solid var(--border-color);
+	overflow: hidden;
+	background-color: var(--bg-card);
+	align-self: stretch;
+	display: flex;
+}
+
+.cli-terminal-pane .log-media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+}
+
+.cli-inspector {
+	display: flex;
+	flex-direction: column;
+	gap: 0.42rem;
+	padding: 0.55rem;
+	border-radius: var(--radius);
+	border: 1px solid var(--border-color);
+	background-color: rgba(3, 12, 51, 0.85);
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	align-self: start;
+}
+
+.cli-inspector-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	font-size: 0.72rem;
+	color: var(--color-primary);
+	padding-bottom: 0.28rem;
+	border-bottom: 1px solid rgba(209, 221, 255, 0.14);
+}
+
+.cli-inspector-photo {
+	border-radius: calc(var(--radius) - 2px);
+	border: 1px solid var(--border-color);
+	overflow: hidden;
+	background-color: var(--bg-card);
+}
+
+.cli-inspector-photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: none;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.cli-inspector-dump {
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.72rem;
+	line-height: 1.38;
+	color: var(--text-muted);
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.cli-prompt-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem 0.9rem;
+	background-color: rgba(3, 12, 51, 0.96);
+	border-top: 2px solid var(--border-color);
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.83rem;
+}
+
+.cli-ps1 {
+	color: var(--color-success, #8ac926);
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.cli-input {
+	flex: 1 1 auto;
+	min-width: 0;
+	background: transparent;
+	border: none;
+	color: var(--text-main);
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.83rem;
+	outline: none;
+}
+
+.cli-cursor {
+	color: var(--color-primary-hover);
+	animation: cli-blink 1s steps(2, start) infinite;
+}
+
+@keyframes cli-blink {
+	0%,
+	49% {
+		opacity: 1;
+	}
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+
+.cli-run-btn {
+	background-color: var(--color-primary);
+	color: var(--text-main);
+	border: 2px solid var(--border-color);
+	box-shadow: 0 0.2rem var(--border-color);
+	border-radius: 4px;
+	padding: 0.22rem 0.62rem;
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.74rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color var(--duration-base, 0.4s) var(--ease-smooth, ease),
+		transform var(--duration-fast, 0.2s) var(--ease-spring, cubic-bezier(0.075, 0.82, 0.165, 1.5)),
+		box-shadow var(--duration-fast, 0.2s) var(--ease-spring, cubic-bezier(0.075, 0.82, 0.165, 1.5));
+}
+
+.cli-run-btn:hover {
+	background-color: var(--color-primary-hover);
+	filter: drop-shadow(var(--shadow-glow));
+}
+
+.cli-run-btn:active {
+	transform: translateY(0.2rem);
+	box-shadow: 0 0 var(--border-color);
+}
+
+@media (max-width: 960px) {
+	.event-section {
+		padding: 0.75rem;
+	}
+
+	.cli-body {
+		grid-template-columns: 1fr;
+		grid-template-rows: auto auto auto;
+	}
+
+	.log-content p {
+		white-space: normal;
+	}
+
+	.cli-terminal-pane .log-entry {
+		grid-template-columns: 76px minmax(0, 1fr);
+	}
+
+	.cli-terminal-pane .log-media {
+		grid-column: 1 / -1;
+		max-height: 105px;
+	}
+}

@@ -1,0 +1,530 @@
+.sw-bay-pane {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+}
+
+.sw-split-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.72fr);
+	align-items: stretch;
+	gap: 0.85rem;
+	padding: 0.85rem;
+	height: 100%;
+	min-height: 0;
+	flex: 1 1 auto;
+	overflow: hidden;
+}
+
+/* LEFT COLUMN: CRT MONITOR FILLS NEARLY ALL HEIGHT + COMPACT PLAYER STRIP */
+.sw-left-column {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	height: 100%;
+	min-height: 0;
+	min-width: 0;
+}
+
+.sw-screen {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 0.65rem;
+	padding: 1rem 1.15rem;
+	border-radius: 18px;
+	border: 3px solid var(--border-color);
+	background:
+		repeating-linear-gradient(
+			180deg,
+			rgba(0, 0, 0, 0.16) 0px,
+			rgba(0, 0, 0, 0.16) 2px,
+			transparent 2px,
+			transparent 4px
+		),
+		linear-gradient(180deg, #09184d 0%, #040b26 100%);
+	box-shadow:
+		inset 0 0 36px rgba(0, 0, 0, 0.7),
+		0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.sw-screen-top {
+	flex: 0 0 auto;
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding-bottom: 0.4rem;
+	border-bottom: 1px solid rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.2);
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.78rem;
+	color: var(--blue-lightest);
+}
+
+.sw-screen-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.55rem;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+
+.sw-screen-body::-webkit-scrollbar {
+	display: none;
+}
+
+.sw-screen-title-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.sw-screen-title-row h3 {
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+	color: #ffffff;
+}
+
+.sw-screen-body p {
+	font-size: 0.92rem;
+	line-height: 1.55;
+	color: #d6e4ff;
+	max-width: 68ch;
+}
+
+.sw-screen-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-top: 0.2rem;
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.72rem;
+}
+
+.sw-screen-tags span {
+	padding: 0.16rem 0.5rem;
+	border-radius: 4px;
+	background: rgba(var(--blue-soft-rgb, 107, 135, 255), 0.16);
+	border: 1px solid rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.28);
+	color: #ffffff;
+}
+
+.sw-screen-cli {
+	flex: 0 0 auto;
+	margin: 0;
+	padding: 0.6rem 0.75rem;
+	border-radius: 8px;
+	border: 1px solid rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.22);
+	background: rgba(2, 7, 25, 0.9);
+	color: #a4c8ff;
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.75rem;
+	line-height: 1.45;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+/* COMPACT CASSETTE PLAYER STRIP */
+.sw-player-deck {
+	flex: 0 0 auto;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.55rem 0.85rem;
+	padding: 0.6rem 0.85rem;
+	border-radius: 10px;
+	border: 2px solid var(--border-color);
+	background: linear-gradient(160deg, #172766 0%, #071033 100%);
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+}
+
+.sw-player-top {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.sw-player-status {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: 0.72rem;
+	color: var(--text-main);
+}
+
+.sw-player-led {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #666;
+}
+
+.sw-bay-pane.is-playing .sw-player-led {
+	background: var(--color-success, #8ac926);
+	box-shadow: 0 0 8px var(--color-success, #8ac926);
+}
+
+.sw-player-counter {
+	padding: 0.12rem 0.4rem;
+	border-radius: 4px;
+	border: 1px solid rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.25);
+	background: rgba(2, 7, 25, 0.85);
+	color: var(--color-success, #8ac926);
+}
+
+.sw-player-slot-name {
+	color: var(--text-muted);
+}
+
+/* HIGH-VISIBILITY SPINNING CASSETTE REELS */
+.sw-player-reels {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.24rem 0.55rem;
+	border-radius: 999px;
+	border: 1px solid rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.3);
+	background: #020617;
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.sw-deck-hub {
+	position: relative;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	border: 2px solid #ffffff;
+	background:
+		conic-gradient(
+			from 0deg,
+			var(--color-success, #8ac926) 0deg 28deg,
+			#091542 28deg 120deg,
+			var(--color-success, #8ac926) 120deg 148deg,
+			#091542 148deg 240deg,
+			var(--color-success, #8ac926) 240deg 268deg,
+			#091542 268deg 360deg
+		);
+	box-shadow: 0 0 6px rgba(var(--blue-soft-rgb, 107, 135, 255), 0.45);
+}
+
+.sw-deck-hub::before {
+	content: "";
+	position: absolute;
+	inset: 4px;
+	border-radius: 50%;
+	background: #020617;
+	border: 1px solid rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.45);
+}
+
+.sw-deck-hub::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	background: var(--color-success, #8ac926);
+	box-shadow: 0 0 6px rgba(var(--color-success-rgb, 138, 201, 38), 0.85);
+}
+
+.sw-deck-tape-path {
+	position: relative;
+	width: 36px;
+	height: 7px;
+	border-radius: 2px;
+	background: #2b1d16;
+	border-top: 1px solid rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.35);
+	border-bottom: 1px solid rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.35);
+	overflow: hidden;
+}
+
+.sw-bay-pane.is-playing .sw-deck-tape-path::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: repeating-linear-gradient(
+		90deg,
+		transparent 0px,
+		transparent 5px,
+		rgba(var(--color-success-rgb, 138, 201, 38), 0.55) 5px,
+		rgba(var(--color-success-rgb, 138, 201, 38), 0.55) 7px
+	);
+	animation: sw-tape-glide 0.45s linear infinite;
+}
+
+.sw-bay-pane.is-playing .sw-deck-hub {
+	border-color: var(--color-success, #8ac926);
+	box-shadow: 0 0 12px rgba(var(--color-success-rgb, 138, 201, 38), 0.55);
+	animation: sw-hub-spin 0.85s linear infinite;
+}
+
+.sw-bay-pane.is-playing .sw-deck-hub.is-right {
+	animation-duration: 1.1s;
+}
+
+@keyframes sw-hub-spin {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes sw-tape-glide {
+	0% {
+		transform: translateX(-7px);
+	}
+	100% {
+		transform: translateX(7px);
+	}
+}
+
+.sw-player-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem;
+}
+
+.sw-deck-btn {
+	padding: 0.22rem 0.45rem;
+	border-radius: var(--radius);
+	border: 2px solid var(--color-primary);
+	background-color: var(--bg-card);
+	color: var(--text-main);
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.7rem;
+	cursor: pointer;
+	box-shadow: 0 0.22rem var(--border-color);
+	transition:
+		background-color var(--duration-base, 0.4s) var(--ease-smooth, ease),
+		border-color var(--duration-base, 0.4s) var(--ease-smooth, ease),
+		transform var(--duration-fast, 0.2s) var(--ease-spring, cubic-bezier(0.075, 0.82, 0.165, 1.5)),
+		box-shadow var(--duration-fast, 0.2s) var(--ease-spring, cubic-bezier(0.075, 0.82, 0.165, 1.5));
+}
+
+.sw-deck-btn:hover {
+	background-color: var(--bg-accent);
+	border-color: var(--color-primary-hover);
+	filter: drop-shadow(var(--shadow-glow));
+}
+
+.sw-deck-btn:active {
+	transform: translateY(0.22rem);
+	box-shadow: 0 0 var(--border-color);
+}
+
+.sw-deck-btn.is-play.is-active {
+	border-color: var(--color-success, #8ac926);
+	color: var(--color-success, #8ac926);
+}
+
+/* RIGHT COLUMN: FLAT STACKED CASSETTES LIKE A SHELF */
+.sw-shelf-column {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 0.65rem 0.7rem;
+	border-radius: 10px;
+	border: 2px solid var(--border-color);
+	background: linear-gradient(180deg, rgba(16, 29, 82, 0.65) 0%, rgba(4, 10, 32, 0.92) 100%);
+	height: 100%;
+	min-height: 0;
+	min-width: 0;
+	overflow-y: auto;
+	scrollbar-width: none;
+}
+
+.sw-shelf-column::-webkit-scrollbar {
+	display: none;
+}
+
+.sw-shelf-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.35rem;
+}
+
+.sw-shelf-label {
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.68rem;
+	letter-spacing: 0.08em;
+	color: var(--text-muted);
+}
+
+.sw-tape-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	perspective: 900px;
+}
+
+.sw-stack-slot {
+	display: flex;
+	flex-direction: column;
+	cursor: pointer;
+	outline: none;
+}
+
+.sw-cassette-inner {
+	position: relative;
+	transform-style: preserve-3d;
+	transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lying flat face-down on the shelf when unused */
+.sw-stack-slot:not(.is-face-up) .sw-cassette-inner {
+	height: 50px;
+	transform: rotateX(180deg) scaleY(0.96);
+}
+
+/* Lifted & flipped face-up when active */
+.sw-stack-slot.is-face-up .sw-cassette-inner {
+	height: 112px;
+	transform: rotateX(0deg) translateY(-2px);
+}
+
+.sw-face {
+	position: absolute;
+	inset: 0;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+	border-radius: 7px;
+	border: 2px solid var(--border-color);
+	overflow: hidden;
+}
+
+/* Flat face-down back shell */
+.sw-face-down {
+	transform: rotateX(180deg);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.22rem;
+	padding: 0.3rem 0.55rem;
+	background: linear-gradient(180deg, #12215c 0%, #060e2e 100%);
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.65);
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	color: var(--text-muted);
+}
+
+.sw-flat-spine {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 0.68rem;
+	letter-spacing: 0.05em;
+}
+
+.sw-flat-back-body {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.sw-flat-rib {
+	flex: 1 1 auto;
+	height: 4px;
+	border-radius: 2px;
+	background: rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.16);
+}
+
+.sw-flat-tag {
+	font-size: 0.6rem;
+	color: rgba(209, 221, 255, 0.65);
+}
+
+/* Face-up front cassette */
+.sw-face-up {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	background: linear-gradient(160deg, #1b2c70 0%, #09133d 65%, #040921 100%);
+	border-color: var(--color-success, #8ac926);
+	box-shadow:
+		0 4px 0 rgba(0, 0, 0, 0.7),
+		0 0 12px rgba(var(--color-success-rgb, 138, 201, 38), 0.2);
+}
+
+.sw-front-top {
+	display: flex;
+	justify-content: space-between;
+	padding: 0.22rem 0.55rem;
+	background: rgba(2, 7, 25, 0.85);
+	border-bottom: 1px solid rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.2);
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.66rem;
+	color: var(--color-success, #8ac926);
+}
+
+.sw-front-main {
+	padding: 0.32rem 0.55rem 0.18rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.12rem;
+}
+
+.sw-front-main h3 {
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.86rem;
+	color: var(--text-main);
+	line-height: 1.2;
+}
+
+.sw-front-main p {
+	margin: 0;
+	font-size: 0.74rem;
+	line-height: 1.28;
+	color: var(--text-muted);
+}
+
+.sw-front-footer {
+	display: flex;
+	justify-content: space-between;
+	padding: 0.2rem 0.55rem 0.32rem;
+	font-family: var(--font-display, "Share Tech Mono", monospace);
+	font-size: 0.65rem;
+	color: var(--blue-lightest);
+}
+
+/* Shelf plank separating stacked tapes */
+.sw-rack-plank {
+	height: 6px;
+	margin-top: 2px;
+	border-radius: 2px;
+	background: linear-gradient(180deg, rgba(var(--blue-lightest-rgb, 164, 200, 255), 0.28) 0%, #03071a 100%);
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+.sw-bay-pane.is-pulsing .sw-player-deck {
+	transform: translateY(1px);
+}
+
+@media (max-width: 860px) {
+	.sw-bay-pane {
+		height: auto;
+	}
+
+	.sw-split-layout {
+		grid-template-columns: 1fr;
+		height: auto;
+		overflow: visible;
+	}
+
+	.sw-left-column,
+	.sw-shelf-column {
+		height: auto;
+	}
+}

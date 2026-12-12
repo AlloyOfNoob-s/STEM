@@ -1,0 +1,305 @@
+<!-- src/views/contact.html -->
+<header class="event-command-bar">
+	<div class="event-command-title">
+		<span class="layout-prompt">SYS://RF_TRANSMITTER [1,1]</span>
+		<h2>GÓP Ý &amp; LIÊN HỆ CLB</h2>
+	</div>
+	<div class="event-command-stats">
+		<span class="stat-chip" id="tx-header-freq">● 89.0 MHz</span>
+		<span class="stat-chip is-accent">SIMPLEX // FM</span>
+	</div>
+</header>
+
+<div class="terminal-pane tx-bay-pane">
+	<div class="terminal-pane-bar">
+		<span class="banner-dots">
+			<i></i>
+			<i></i>
+			<i></i>
+		</span>
+		<span class="pane-path">~/clb-stem-thth/rf/vfo_tx.cfg</span>
+		<span class="pane-tag is-live" id="tx-link-status">TX_STANDBY</span>
+	</div>
+
+	<div class="tx-split-layout">
+		<!-- LEFT: TRANSMITTER CHASSIS -->
+		<section
+			class="tx-console"
+			aria-label="Máy phát tín hiệu góp ý và liên hệ"
+		>
+			<div class="tx-vfo-panel">
+				<div class="tx-vfo-meta">
+					<span class="tx-vfo-tag">VFO // MESSAGE_FREQ</span>
+					<span class="tx-vfo-mode" id="tx-vfo-mode">
+						MODE: QUESTION
+					</span>
+				</div>
+
+				<div class="tx-freq-readout-row">
+					<div class="tx-freq-lcd">
+						<span class="tx-freq-hz" id="tx-freq-hz">89.0</span>
+						<span class="tx-freq-unit">MHz</span>
+					</div>
+
+					<div
+						class="tx-tune-stepper"
+						aria-label="Chuyển tần số loại tin nhắn"
+					>
+						<button
+							type="button"
+							class="tx-step-btn"
+							id="tx-freq-prev"
+							title="Tần số trước"
+						>
+							◀ TUNE-
+						</button>
+						<button
+							type="button"
+							class="tx-step-btn"
+							id="tx-freq-next"
+							title="Tần số tiếp"
+						>
+							TUNE+ ▶
+						</button>
+					</div>
+				</div>
+
+				<div class="tx-dial-scale" aria-hidden="true">
+					<div class="tx-scale-ticks"></div>
+					<div class="tx-scale-needle" id="tx-scale-needle"></div>
+				</div>
+
+				<div
+					class="tx-freq-presets"
+					role="group"
+					aria-label="Chọn tần số theo loại nội dung muốn gửi"
+				>
+					<button
+						type="button"
+						class="tx-freq-preset is-active"
+						data-freq="89.0"
+						data-mode="MODE: QUESTION"
+						data-kind="CÂU HỎI"
+						data-topic="Câu hỏi"
+						data-needle="12%"
+						data-hint="Tần số 89.0 MHz — Hỏi về hoạt động, lịch sinh hoạt hoặc cách tham gia CLB."
+						aria-pressed="true"
+					>
+						<span>89.0 MHz</span>
+						<strong>Câu hỏi</strong>
+					</button>
+
+					<button
+						type="button"
+						class="tx-freq-preset"
+						data-freq="94.0"
+						data-mode="MODE: COLLAB"
+						data-kind="HỢP TÁC CLB"
+						data-topic="Hợp tác CLB"
+						data-needle="37%"
+						data-hint="Tần số 94.0 MHz — Kết nối hợp tác giữa trường học, CLB hoặc cộng đồng với CLB."
+						aria-pressed="false"
+					>
+						<span>94.0 MHz</span>
+						<strong>Hợp tác</strong>
+					</button>
+
+					<button
+						type="button"
+						class="tx-freq-preset"
+						data-freq="96.5"
+						data-mode="MODE: BUG_REPORT"
+						data-kind="BÁO LỖI"
+						data-topic="Báo lỗi"
+						data-needle="62%"
+						data-hint="Tần số 96.5 MHz — Báo lỗi giao diện hoặc tính năng; ghi rõ mục nào và thao tác bạn đã bấm."
+						aria-pressed="false"
+					>
+						<span>96.5 MHz</span>
+						<strong>Báo lỗi</strong>
+					</button>
+
+					<button
+						type="button"
+						class="tx-freq-preset"
+						data-freq="104.5"
+						data-mode="MODE: SUGGESTION"
+						data-kind="GÓP Ý / ĐỀ XUẤT"
+						data-topic="Góp ý / Đề xuất"
+						data-needle="87%"
+						data-hint="Tần số 104.5 MHz — Gửi ý tưởng workshop, hoạt động, robot/phần mềm hoặc cải tiến cho CLB."
+						aria-pressed="false"
+					>
+						<span>104.5 MHz</span>
+						<strong>Góp ý</strong>
+					</button>
+				</div>
+			</div>
+
+			<form class="tx-form" id="tx-contact-form" novalidate>
+				<div class="tx-input-row">
+					<div class="tx-field">
+						<label for="tx-name" class="tx-field-label">
+							&gt; CALLSIGN / TÊN CỦA BẠN
+						</label>
+						<input
+							id="tx-name"
+							name="name"
+							type="text"
+							placeholder="VD: SKIBIDI"
+							required
+						/>
+					</div>
+
+					<div class="tx-field">
+						<label for="tx-email" class="tx-field-label">
+							&gt; RETURN_FREQ / EMAIL PHẢN HỒI
+						</label>
+						<input
+							id="tx-email"
+							name="email"
+							type="email"
+							placeholder="email@example.com"
+							required
+						/>
+					</div>
+				</div>
+
+				<div class="tx-field">
+					<div class="tx-label-line">
+						<label for="tx-message" class="tx-field-label">
+							&gt; MODULATION / NỘI DUNG GỬI
+						</label>
+						<span id="tx-char-counter">0 / 2000</span>
+					</div>
+					<textarea
+						id="tx-message"
+						name="message"
+						rows="4"
+						maxlength="2000"
+						placeholder="Nhập góp ý, câu hỏi, lời mời hợp tác hoặc mô tả lỗi trên tần số đang chọn..."
+						required
+					></textarea>
+				</div>
+
+				<div class="tx-footer-bar">
+					<div class="tx-status-readout" id="tx-feedback">
+						<span
+							class="tx-led"
+							id="tx-led"
+							aria-hidden="true"
+						></span>
+						<span id="tx-feedback-text">
+							Tần số 89.0 MHz — Hỏi về hoạt động, lịch sinh hoạt
+							hoặc cách tham gia CLB.
+						</span>
+					</div>
+
+					<button
+						type="submit"
+						class="tx-send-btn"
+						id="tx-submit-btn"
+					>
+						<span class="tx-send-glyph" aria-hidden="true">
+							PTT
+						</span>
+						<span>Gửi tin nhắn</span>
+					</button>
+				</div>
+			</form>
+		</section>
+
+		<!-- RIGHT: BEACON INFO & PRE-TX NOTES -->
+		<aside
+			class="tx-beacon-col"
+			aria-label="Thông tin liên lạc và lưu ý trước khi viết"
+		>
+			<section class="tx-beacon-card">
+				<div class="tx-card-head">
+					<span>BEACON // STATION_INFO</span>
+					<span class="tx-sig-bars" aria-label="Tín hiệu ổn định">
+						<i></i>
+						<i></i>
+						<i></i>
+						<i></i>
+					</span>
+				</div>
+
+				<dl class="tx-channel-list">
+					<div class="tx-channel-item">
+						<dt>ĐỊA CHỈ</dt>
+						<dd>280 An Dương Vương, Phường Chợ Quán, TP. HCM</dd>
+					</div>
+
+					<div class="tx-channel-item">
+						<dt>EMAIL</dt>
+						<dd>
+							<a href="mailto:ththstem@hcmue.edu.vn">
+								ththstem@hcmue.edu.vn
+							</a>
+							<button
+								type="button"
+								class="tx-copy-btn"
+								data-copy="ththstem@hcmue.edu.vn"
+								title="Sao chép email"
+							>
+								COPY
+							</button>
+						</dd>
+					</div>
+
+					<div class="tx-channel-item">
+						<dt>FACEBOOK</dt>
+						<dd>
+							<a
+								href="https://facebook.com/STEMth"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								facebook.com/STEMth
+							</a>
+							<button
+								type="button"
+								class="tx-copy-btn"
+								data-copy="https://facebook.com/STEMth"
+								title="Sao chép liên kết Facebook"
+							>
+								COPY
+							</button>
+						</dd>
+					</div>
+				</dl>
+			</section>
+
+			<section class="tx-beacon-card tx-notes-card">
+				<div class="tx-card-head">
+					<span>PRE_TX // TRƯỚC KHI VIẾT</span>
+					<span>GUIDE</span>
+				</div>
+
+				<ul class="tx-notes-list">
+					<li>
+						<strong>Câu hỏi (89.0 MHz):</strong>
+						Hỏi về hoạt động của CLB hoặc cách tham gia thì chọn tần
+						số Câu hỏi.
+					</li>
+					<li>
+						<strong>Hợp tác CLB (94.0 MHz):</strong>
+						Chọn tần số Hợp tác và cho biết trường, CLB hoặc đơn vị
+						của bạn.
+					</li>
+					<li>
+						<strong>Báo lỗi (96.5 MHz):</strong>
+						Chọn tần số Báo lỗi và ghi rõ trang/mục nào cùng thao
+						tác bạn đã bấm.
+					</li>
+					<li>
+						<strong>Góp ý (104.5 MHz):</strong>
+						Đề xuất ý tưởng workshop, hoạt động, robot/phần mềm hoặc
+						cải tiến cho CLB.
+					</li>
+				</ul>
+			</section>
+		</aside>
+	</div>
+</div>

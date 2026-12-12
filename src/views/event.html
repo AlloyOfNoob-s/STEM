@@ -1,0 +1,248 @@
+<header class="event-command-bar">
+	<div class="event-command-title">
+		<span class="layout-prompt">SYS://ACTIVITY_CLI</span>
+		<h2>HOẠT ĐỘNG CLB</h2>
+	</div>
+	<div class="event-command-stats">
+		<span class="stat-chip" id="event-count-chip">● 03 ACTIVITIES</span>
+		<span class="stat-chip is-accent">TTY: PTS/0</span>
+	</div>
+</header>
+
+<div class="event-split-grid">
+	<div class="terminal-pane cli-terminal-pane" id="hoat-dong-pane">
+		<div class="terminal-pane-bar">
+			<span class="banner-dots">
+				<i></i>
+				<i></i>
+				<i></i>
+			</span>
+			<span class="pane-path">clb@stem-thth:~/clb-stem-thth/logs</span>
+			<span class="pane-tag is-live">INTERACTIVE_CLI</span>
+		</div>
+
+		<div class="cli-quick-cmds" role="toolbar" aria-label="Lệnh nhanh">
+			<button
+				type="button"
+				class="cli-chip-btn unselectable"
+				data-cmd="help"
+			>
+				help
+			</button>
+			<button
+				type="button"
+				class="cli-chip-btn unselectable"
+				data-cmd="ls"
+			>
+				ls -la
+			</button>
+			<button
+				type="button"
+				class="cli-chip-btn unselectable"
+				data-cmd="open ACT-01"
+			>
+				open ACT-01
+			</button>
+			<button
+				type="button"
+				class="cli-chip-btn unselectable"
+				data-cmd="open ACT-02"
+			>
+				open ACT-02
+			</button>
+			<button
+				type="button"
+				class="cli-chip-btn unselectable"
+				data-cmd="open ACT-03"
+			>
+				open ACT-03
+			</button>
+			<button
+				type="button"
+				class="cli-chip-btn unselectable"
+				data-cmd="clear"
+			>
+				clear
+			</button>
+		</div>
+
+		<div class="cli-body">
+			<div class="cli-output" id="event-cli-output" aria-live="polite">
+				<div class="cli-line is-system">
+					<span class="cli-prefix">[BOOT]</span>
+					<span>
+						STEM Activity Shell ready. Type "help" or click a
+						command / log entry.
+					</span>
+				</div>
+			</div>
+
+			<div class="log-stream" id="event-log-stream">
+				<article
+					class="log-entry"
+					data-code="ACT-01"
+					data-date="2026-12-05"
+					data-category="LAB // ROBOTICS"
+					data-title="Phiên Lab Điều Khiển Động Cơ & Cảm Biến"
+					data-location="Phòng Lab STEM • 14:00"
+					data-desc="Căn chỉnh PID, đọc dữ liệu cảm biến siêu âm và gỡ lỗi phần cứng trực tiếp tại phòng lab CLB."
+					data-img="https://placehold.co/480x320/081548/a4c8ff?text=ACT-01+ROBOTICS"
+				>
+					<div class="log-stamp">
+						<span class="log-date">2026-12-05</span>
+						<span class="log-code">[ACT-01]</span>
+					</div>
+					<div class="log-content">
+						<span class="log-category">&gt; LAB // ROBOTICS</span>
+						<h3>Phiên Lab Điều Khiển Động Cơ &amp; Cảm Biến</h3>
+						<p>
+							Căn chỉnh PID, đọc dữ liệu cảm biến siêu âm và gỡ
+							lỗi phần cứng trực tiếp tại phòng lab CLB.
+						</p>
+						<div class="log-footer">
+							<span class="log-meta">
+								📍 Phòng Lab STEM • 14:00
+							</span>
+							<button
+								type="button"
+								class="log-link-btn unselectable"
+								data-open-code="ACT-01"
+							>
+								$ open ACT-01 →
+							</button>
+						</div>
+					</div>
+					<div class="log-media">
+						<img
+							src="https://placehold.co/480x320/081548/a4c8ff?text=ACT-01+ROBOTICS"
+							alt="Phiên Lab Điều Khiển Động Cơ & Cảm Biến"
+						/>
+					</div>
+				</article>
+
+				<article
+					class="log-entry"
+					data-code="ACT-02"
+					data-date="2026-12-12"
+					data-category="LAB // HARDWARE"
+					data-title="Thực Hành Hàn Mạch & Đo Kiểm Tín Hiệu"
+					data-location="Xưởng Kỹ Thuật • 14:30"
+					data-desc="Luyện thao tác hàn linh kiện cơ bản, kiểm tra thông mạch và đo điện áp bằng đồng hồ vạn năng."
+					data-img="https://placehold.co/480x320/081548/a4c8ff?text=ACT-02+HARDWARE"
+				>
+					<div class="log-stamp">
+						<span class="log-date">2026-12-12</span>
+						<span class="log-code">[ACT-02]</span>
+					</div>
+					<div class="log-content">
+						<span class="log-category">&gt; LAB // HARDWARE</span>
+						<h3>Thực Hành Hàn Mạch &amp; Đo Kiểm Tín Hiệu</h3>
+						<p>
+							Luyện thao tác hàn linh kiện cơ bản, kiểm tra thông
+							mạch và đo điện áp bằng đồng hồ vạn năng.
+						</p>
+						<div class="log-footer">
+							<span class="log-meta">
+								📍 Xưởng Kỹ Thuật • 14:30
+							</span>
+							<button
+								type="button"
+								class="log-link-btn unselectable"
+								data-open-code="ACT-02"
+							>
+								$ open ACT-02 →
+							</button>
+						</div>
+					</div>
+					<div class="log-media">
+						<img
+							src="https://placehold.co/480x320/081548/a4c8ff?text=ACT-02+HARDWARE"
+							alt="Thực Hành Hàn Mạch & Đo Kiểm Tín Hiệu"
+						/>
+					</div>
+				</article>
+
+				<article
+					class="log-entry"
+					data-code="ACT-03"
+					data-date="2026-12-18"
+					data-category="CODE // EMBEDDED"
+					data-title="Workshop Lập Trình Vi Điều Khiển ESP32"
+					data-location="Phòng Máy 02 • 15:00"
+					data-desc="Kết nối Wi-Fi, gửi dữ liệu cảm biến theo thời gian thực và điều khiển thiết bị qua giao diện web."
+					data-img="https://placehold.co/480x320/081548/a4c8ff?text=ACT-03+ESP32"
+				>
+					<div class="log-stamp">
+						<span class="log-date">2026-12-18</span>
+						<span class="log-code">[ACT-03]</span>
+					</div>
+					<div class="log-content">
+						<span class="log-category">&gt; CODE // EMBEDDED</span>
+						<h3>Workshop Lập Trình Vi Điều Khiển ESP32</h3>
+						<p>
+							Kết nối Wi-Fi, gửi dữ liệu cảm biến theo thời gian
+							thực và điều khiển thiết bị qua giao diện web.
+						</p>
+						<div class="log-footer">
+							<span class="log-meta">
+								📍 Phòng Máy 02 • 15:00
+							</span>
+							<button
+								type="button"
+								class="log-link-btn unselectable"
+								data-open-code="ACT-03"
+							>
+								$ open ACT-03 →
+							</button>
+						</div>
+					</div>
+					<div class="log-media">
+						<img
+							src="https://placehold.co/480x320/081548/a4c8ff?text=ACT-03+ESP32"
+							alt="Workshop Lập Trình Vi Điều Khiển ESP32"
+						/>
+					</div>
+				</article>
+			</div>
+
+			<aside
+				class="cli-inspector"
+				id="event-cli-inspector"
+				aria-label="CLI Log Inspector"
+			>
+				<div class="cli-inspector-head">
+					<span>INSPECT://ACTIVE_BUFFER</span>
+					<span id="cli-inspector-code">ACT-01</span>
+				</div>
+				<div class="cli-inspector-photo">
+					<img
+						id="cli-inspector-img"
+						src="https://placehold.co/480x320/081548/a4c8ff?text=ACT-01+ROBOTICS"
+						alt="Phiên Lab Điều Khiển Động Cơ & Cảm Biến"
+					/>
+				</div>
+				<pre class="cli-inspector-dump" id="cli-inspector-dump">
+ID       : ACT-01
+DATE     : 2026-12-05
+SCOPE    : LAB // ROBOTICS
+LOCATION : Phòng Lab STEM • 14:00
+SUMMARY  : Căn chỉnh PID, đọc dữ liệu cảm biến siêu âm và gỡ lỗi phần cứng trực tiếp tại phòng lab CLB.</pre
+				>
+			</aside>
+		</div>
+
+		<form class="cli-prompt-bar" id="event-cli-form" autocomplete="off">
+			<label for="event-cli-input" class="cli-ps1">
+				clb@stem-thth:~/logs$
+			</label>
+			<input
+				id="event-cli-input"
+				type="text"
+				class="cli-input"
+				placeholder="type help, ls, open ACT-01, filter robotics, clear..."
+			/>
+			<span class="cli-cursor" aria-hidden="true">█</span>
+			<button type="submit" class="cli-run-btn unselectable">RUN</button>
+		</form>
+	</div>
+</div>

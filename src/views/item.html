@@ -1,0 +1,172 @@
+<header class="event-command-bar">
+	<div class="event-command-title">
+		<span class="layout-prompt">SYS://TV_TUNER [0,2]</span>
+		<h2>SẢN PHẨM KỸ THUẬT CLB</h2>
+	</div>
+	<div class="event-command-stats">
+		<span class="stat-chip" id="item-count-chip">● 03 / 24+ SLOTS</span>
+		<span class="stat-chip is-accent">AV-1 // NTSC</span>
+	</div>
+</header>
+
+<div class="tv-set">
+	<div class="tv-cabinet-top">
+		<span class="tv-brand">STEM-VISION // MODEL 21-THTH</span>
+	</div>
+
+	<div class="tv-body">
+		<div class="tv-crt-bezel">
+			<div
+				class="tv-crt-screen is-warped is-scanlines"
+				id="item-tv-screen"
+			>
+				<div class="tv-glass-overlay" aria-hidden="true"></div>
+
+				<div class="tv-osd-bar">
+					<span id="tv-osd-ch">▶ CH-01 • HW-01 [v2.1]</span>
+					<span id="tv-osd-cat">ROBOTICS</span>
+				</div>
+
+				<div class="tv-main-grid">
+					<div class="tv-featured-card" id="tv-featured-card">
+						<img
+							id="tv-featured-img"
+							src="https://placehold.co/640x360/081548/a4c8ff?text=LINE+FOLLOWER+V2.1"
+							alt="Robot Dò Line PID V2.1"
+						/>
+						<div class="tv-featured-info">
+							<h3 id="tv-featured-title">
+								Robot Dò Line PID V2.1
+							</h3>
+							<p id="tv-featured-desc">
+								Khung cắt laser gọn nhẹ, điều khiển PID ổn định
+								cho đường chạy tốc độ cao.
+							</p>
+							<div
+								class="tv-featured-specs"
+								id="tv-featured-specs"
+							>
+								<span>MCU: STM32</span>
+								<span>SENS: 8x IR Array</span>
+								<span>CHASSIS: Acrylic 3mm</span>
+							</div>
+						</div>
+					</div>
+
+					<div
+						class="tv-catalog-list"
+						id="tv-catalog-list"
+						aria-label="Danh sách sản phẩm"
+					></div>
+				</div>
+
+				<div class="tv-cli-mini">
+					<div
+						class="tv-cli-log"
+						id="item-cli-output"
+						aria-live="polite"
+					>
+						<div class="tv-log-line">
+							[AV-1] Ready. Try: ls, open HW-02, next, prev,
+							filter iot, clear
+						</div>
+					</div>
+					<form
+						class="tv-cli-form"
+						id="item-cli-form"
+						autocomplete="off"
+					>
+						<label for="item-cli-input" class="tv-prompt">
+							CH&gt;
+						</label>
+						<input
+							id="item-cli-input"
+							type="text"
+							class="tv-input"
+							placeholder="ls | open HW-02 | next | prev | filter iot | clear"
+						/>
+						<button
+							type="submit"
+							class="cli-run-btn unselectable"
+						>
+							TUNE
+						</button>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<aside class="tv-side-deck" aria-label="Núm và nút điều khiển TV">
+			<div class="tv-speaker-grille" aria-hidden="true"></div>
+
+			<div class="tv-knob-cluster">
+				<span class="tv-deck-label">TUNING DIAL</span>
+				<div class="tv-dial-stage">
+					<button
+						type="button"
+						class="tv-dial-wheel"
+						id="item-tuning-dial"
+						role="slider"
+						aria-label="Núm vặn chọn kênh sản phẩm"
+						aria-valuemin="1"
+						aria-valuemax="3"
+						aria-valuenow="1"
+					>
+						<span class="tv-dial-ring" aria-hidden="true"></span>
+						<span class="tv-dial-cap">
+							<span
+								class="tv-dial-notch"
+								id="item-dial-notch"
+							></span>
+							<span
+								class="tv-dial-readout"
+								id="item-dial-readout"
+							>
+								CH-01
+							</span>
+						</span>
+					</button>
+					<div class="tv-dial-nudges">
+						<button
+							type="button"
+							class="tv-nudge-btn"
+							id="item-ch-prev"
+							title="Kênh trước"
+						>
+							◀
+						</button>
+						<button
+							type="button"
+							class="tv-nudge-btn"
+							id="item-ch-next"
+							title="Kênh tiếp"
+						>
+							▶
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="tv-knob-cluster">
+				<span class="tv-deck-label">MAINS SWITCH</span>
+				<div class="tv-rustic-pwr-well">
+					<button
+						type="button"
+						class="tv-rustic-pwr-btn is-on"
+						id="item-pwr-btn"
+						aria-pressed="true"
+						title="Công tắc nguồn TV"
+					>
+						<span class="tv-pwr-glyph" aria-hidden="true">⏻</span>
+						<span class="tv-pwr-label">POWER</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="tv-power-status">
+				<span class="tv-led" id="item-tv-led" aria-hidden="true"></span>
+				<span>ON AIR</span>
+			</div>
+		</aside>
+	</div>
+</div>

@@ -1,0 +1,212 @@
+<!-- src/views/software.html -->
+<header class="event-command-bar">
+	<div class="event-command-title">
+		<span class="layout-prompt">SYS://DIGITAL_ARTIFACTS [1,0]</span>
+		<h2>SẢN PHẨM PHẦN MỀM &amp; MÃ NGUỒN</h2>
+	</div>
+	<div class="event-command-stats">
+		<span class="stat-chip" id="sw-cart-chip">● 03 TAPES</span>
+		<span class="stat-chip is-accent">NO_HW // TAPE_RACK</span>
+	</div>
+</header>
+
+<div class="terminal-pane sw-bay-pane">
+	<div class="terminal-pane-bar">
+		<span class="banner-dots">
+			<i></i>
+			<i></i>
+			<i></i>
+		</span>
+		<span class="pane-path">~/clb-stem-thth/repos/digital_builds</span>
+		<span class="pane-tag is-live" id="sw-slot-status">HEAD_LOCKED</span>
+	</div>
+
+	<div class="sw-split-layout">
+		<!-- LEFT COLUMN: SCREEN + CASSETTE PLAYER -->
+		<div class="sw-left-column">
+			<section class="sw-screen" aria-label="Màn hình đọc băng phần mềm">
+				<div class="sw-screen-top">
+					<span id="sw-screen-ch">TAPE-01 // SIDE-A</span>
+					<span id="sw-screen-cat">SIM // CONTROL</span>
+				</div>
+				<div class="sw-screen-body">
+					<div class="sw-screen-title-row">
+						<h3 id="sw-screen-title">PID Line-Follower Simulator</h3>
+						<span class="item-ver" id="sw-screen-ver">V1.3</span>
+					</div>
+					<p id="sw-screen-desc">
+						Trình mô phỏng đường chạy và căn chỉnh thông số Kp, Ki, Kd
+						trực quan trên trình duyệt trước khi nạp lên robot thật.
+					</p>
+					<div class="sw-screen-tags" id="sw-screen-tags">
+						<span>HTML5 / Canvas / TS</span>
+						<span>128 KB</span>
+					</div>
+				</div>
+				<pre class="sw-screen-cli" id="sw-screen-cli">&gt; mount pid-sim
+&gt; cmd: npm run sim:pid -- --kp 1.8 --ki 0.04 --kd 0.35
+&gt; status: face-up on head // ready</pre>
+			</section>
+
+			<section class="sw-player-deck" aria-label="Đầu phát băng cassette">
+				<div class="sw-player-top">
+					<div class="sw-player-status">
+						<span class="sw-player-led" id="sw-player-led" aria-hidden="true"></span>
+						<span class="sw-player-counter" id="sw-tape-counter">CNT 001</span>
+						<span class="sw-player-slot-name" id="sw-player-slot">SLOT: TAPE-01</span>
+					</div>
+
+					<div class="sw-player-reels" aria-hidden="true">
+						<span class="sw-deck-hub is-left"></span>
+						<span class="sw-deck-tape-path"></span>
+						<span class="sw-deck-hub is-right"></span>
+					</div>
+				</div>
+
+				<div class="sw-player-controls">
+					<button type="button" class="sw-deck-btn" id="sw-prev-btn" title="Băng trước">
+						◀◀ PREV
+					</button>
+					<button type="button" class="sw-deck-btn is-play is-active" id="sw-play-btn" title="Phát / Tạm dừng">
+						▶ PLAY
+					</button>
+					<button type="button" class="sw-deck-btn" id="sw-next-btn" title="Băng tiếp">
+						NEXT ▶▶
+					</button>
+					<button type="button" class="sw-deck-btn" id="sw-flip-btn" title="Lật băng hiện tại">
+						↻ FLIP
+					</button>
+				</div>
+			</section>
+		</div>
+
+		<!-- RIGHT COLUMN: STACKED CASSETTE SHELF -->
+		<aside class="sw-shelf-column" aria-label="Kệ xếp băng cassette">
+			<div class="sw-shelf-bar">
+				<span class="sw-shelf-label">STACK_RACK // FLAT IDLE</span>
+			</div>
+
+			<div class="sw-tape-stack" id="sw-cart-grid">
+				<article
+					class="sw-stack-slot is-face-up"
+					data-sw-id="pid-sim"
+					tabindex="0"
+				>
+					<div class="sw-cassette-inner">
+						<!-- FACE DOWN (lying flat on stack when unused) -->
+						<div class="sw-face sw-face-down">
+							<div class="sw-flat-spine">
+								<span>⊕ TAPE-01</span>
+								<span>PID SIM // V1.3</span>
+								<span>⊕</span>
+							</div>
+							<div class="sw-flat-back-body">
+								<span class="sw-flat-rib"></span>
+								<span class="sw-flat-tag">FACE-DOWN STACK // IDLE</span>
+								<span class="sw-flat-rib"></span>
+							</div>
+						</div>
+
+						<!-- FACE UP (lifted & face-up when active) -->
+						<div class="sw-face sw-face-up">
+							<div class="sw-front-top">
+								<span>TAPE-01 // SIDE-A</span>
+								<span>V1.3</span>
+							</div>
+							<div class="sw-front-main">
+								<span class="item-tag">&gt; SIM // CONTROL</span>
+								<h3>PID Line-Follower Simulator</h3>
+								<p>Mô phỏng PID trực quan trên trình duyệt trước khi nạp robot.</p>
+							</div>
+							<div class="sw-front-footer">
+								<span>HTML5 / Canvas / TS</span>
+								<span>128 KB</span>
+							</div>
+						</div>
+					</div>
+					<div class="sw-rack-plank" aria-hidden="true"></div>
+				</article>
+
+				<article
+					class="sw-stack-slot"
+					data-sw-id="sensor-ui"
+					tabindex="0"
+				>
+					<div class="sw-cassette-inner">
+						<!-- FACE DOWN -->
+						<div class="sw-face sw-face-down">
+							<div class="sw-flat-spine">
+								<span>⊕ TAPE-02</span>
+								<span>SENSOR UI // V0.9</span>
+								<span>⊕</span>
+							</div>
+							<div class="sw-flat-back-body">
+								<span class="sw-flat-rib"></span>
+								<span class="sw-flat-tag">FACE-DOWN STACK // IDLE</span>
+								<span class="sw-flat-rib"></span>
+							</div>
+						</div>
+
+						<!-- FACE UP -->
+						<div class="sw-face sw-face-up">
+							<div class="sw-front-top">
+								<span>TAPE-02 // SIDE-A</span>
+								<span>V0.9</span>
+							</div>
+							<div class="sw-front-main">
+								<span class="item-tag">&gt; WEB // TELEMETRY</span>
+								<h3>STEM Sensor Monitor UI</h3>
+								<p>Biểu đồ nhiệt độ, độ ẩm và ánh sáng qua WebSocket/MQTT.</p>
+							</div>
+							<div class="sw-front-footer">
+								<span>WebSocket / MQTT / Chart</span>
+								<span>256 KB</span>
+							</div>
+						</div>
+					</div>
+					<div class="sw-rack-plank" aria-hidden="true"></div>
+				</article>
+
+				<article
+					class="sw-stack-slot"
+					data-sw-id="motor-kit"
+					tabindex="0"
+				>
+					<div class="sw-cassette-inner">
+						<!-- FACE DOWN -->
+						<div class="sw-face sw-face-down">
+							<div class="sw-flat-spine">
+								<span>⊕ TAPE-03</span>
+								<span>MOTOR KIT // V2.0</span>
+								<span>⊕</span>
+							</div>
+							<div class="sw-flat-back-body">
+								<span class="sw-flat-rib"></span>
+								<span class="sw-flat-tag">FACE-DOWN STACK // IDLE</span>
+								<span class="sw-flat-rib"></span>
+							</div>
+						</div>
+
+						<!-- FACE UP -->
+						<div class="sw-face sw-face-up">
+							<div class="sw-front-top">
+								<span>TAPE-03 // SIDE-A</span>
+								<span>V2.0</span>
+							</div>
+							<div class="sw-front-main">
+								<span class="item-tag">&gt; LIB // EMBEDDED</span>
+								<h3>Ultrasonic &amp; Motor Driver Kit</h3>
+								<p>Thư viện đọc khoảng cách và điều khiển PWM gọn nhẹ.</p>
+							</div>
+							<div class="sw-front-footer">
+								<span>C++ / Arduino / PWM</span>
+								<span>64 KB</span>
+							</div>
+						</div>
+					</div>
+					<div class="sw-rack-plank" aria-hidden="true"></div>
+				</article>
+			</div>
+		</aside>
+	</div>
+</div>
