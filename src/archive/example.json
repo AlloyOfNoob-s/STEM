@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "requestId": "req_91c4e02a",
+  "sentAt": "2026-12-13T10:25:00+07:00",
+  "action": "submit_transmission",
+  "credential": {
+    "token": "..."
+  },
+  "website": "",
+  "data": {
+    "freq": "94.0",
+    "topic": "Sự kiện",
+    "name": "Minh",
+    "email": "minh@example.com",
+    "message": "Cho mình hỏi đăng ký tham gia workshop nhé."
+  }
+}

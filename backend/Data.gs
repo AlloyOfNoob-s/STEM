@@ -31,43 +31,65 @@ function uploadFileToDrive(opts) {
 	};
 }
 
-function doPost(e) {
-	try {
-		const body = JSON.parse(
-			(e && e.postData && e.postData.contents) || "{}",
-		);
+function readTextFileInFolder(folderId, fileName) {
+  const folder = DriveApp.getFolderById(folderId);
+  const files = folder.getFilesByName(fileName);
 
-		if (body.action === "uploadFile") {
-			const folderId =
-				PropertiesService.getScriptProperties().getProperty(
-					"DRIVE_FOLDER_ID",
-				) || body.folderId;
+  if (!files.hasNext()) {
+    throw new Error(`File not found: ${fileName}`);
+  }
 
-			if (!folderId) {
-				return jsonResponse({
-					ok: false,
-					error: "Missing DRIVE_FOLDER_ID",
-				});
-			}
+  const file = files.next();
+  return file.getBlob().getDataAsString("UTF-8");
+}
 
-			const result = uploadFileToDrive({
-				folderId,
-				fileName: body.fileName || "post.md",
-				content: body.content || "",
-				mimeType: body.mimeType || "text/markdown",
-				isBase64: Boolean(body.isBase64),
-			});
+function fileInFolder(folderId, fileName, mode, content, mimeType) {
+  const m = String(mode || "r").toLowerCase();
+  const folder = DriveApp.getFolderById(folderId);
+  const files = folder.getFilesByName(fileName);
+  const resolvedMime = mimeType || guessMimeType(fileName);
 
-			return jsonResponse({ ok: true, file: result });
-		}
+  if (m === "r") {
+    if (!files.hasNext()) {
+      throw new Error(`File not found: ${fileName}`);
+    }
+    return files.next().getBlob().getDataAsString("UTF-8");
+  }
 
-		return jsonResponse({ ok: false, error: "Unknown action" });
-	} catch (err) {
-		return jsonResponse({
-			ok: false,
-			error: err instanceof Error ? err.message : String(err),
-		});
-	}
+  if (m === "w") {
+    const nextContent = content ?? "";
+    if (files.hasNext()) {
+      const file = files.next();
+      file.setContent(nextContent);
+      // Optional: remove duplicate files with the same name
+      while (files.hasNext()) {
+        files.next().setTrashed(true);
+      }
+      return file;
+    }
+    return folder.createFile(fileName, nextContent, resolvedMime);
+  }
+
+  if (m === "a") {
+    const addition = content ?? "";
+    if (files.hasNext()) {
+      const file = files.next();
+      const current = file.getBlob().getDataAsString("UTF-8");
+      file.setContent(current + addition);
+      return file;
+    }
+    return folder.createFile(fileName, addition, resolvedMime);
+  }
+
+  throw new Error(`Unsupported mode: ${mode}`);
+}
+
+function guessMimeType(fileName) {
+  const lower = String(fileName || "").toLowerCase();
+  if (lower.endsWith(".json")) return MimeType.PLAIN_TEXT;
+  if (lower.endsWith(".csv")) return MimeType.CSV;
+  if (lower.endsWith(".html")) return MimeType.HTML;
+  return MimeType.PLAIN_TEXT;
 }
 
 function jsonResponse(payload) {
