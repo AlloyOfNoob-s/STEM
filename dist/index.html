@@ -1,0 +1,260 @@
+<!-- 0.2.0 ALPHA -->
+<!doctype html>
+<html lang="en">
+	<head>
+		<style>html,body{color:#fff;background-color:#030c33;margin:0;padding:0;overflow:hidden}body.is-booting>:not(#boot-screen){opacity:0;visibility:hidden}#boot-screen{z-index:2147483647;color:#fff;background:#030c33;flex-direction:column;justify-content:center;align-items:center;gap:1rem;padding:1.5rem;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;transition:opacity .35s,visibility .35s;display:flex;position:fixed;inset:0}#boot-screen.is-done{opacity:0;visibility:hidden;pointer-events:none}</style>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,200..700;1,200..700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap"
+			rel="stylesheet"
+		/>
+		<title>STEM</title>
+		<script type="module" crossorigin src="/assets/index-B4CjEpax.js"></script>
+		<link rel="stylesheet" crossorigin href="/assets/index-D9Q9isfV.css">
+	</head>
+	<body class="dark-theme is-booting">
+		<div id="boot-screen" role="status" aria-live="polite">
+			<div class="boot-glitch-layer" aria-hidden="true"></div>
+			<div class="boot-card" id="boot-card">
+				<div class="boot-header">
+					<span
+						class="boot-glitch-title"
+						id="boot-title"
+						data-glitch="SYS://CLB_STEM_THTH"
+					>
+						SYS://CLB_STEM_THTH
+					</span>
+					<span id="boot-percent">0%</span>
+				</div>
+				<div class="boot-log" id="boot-log">
+					<div>&gt; INIT_KERNEL // DARK_FRAME_LOCKED</div>
+				</div>
+				<div class="boot-bar-track" aria-hidden="true">
+					<div class="boot-bar-fill" id="boot-bar-fill"></div>
+				</div>
+			</div>
+		</div>
+		<nav>
+			<div class="logo-container">
+				<div class="logo-static-wrap">
+					<img src="/images/logo.png" alt="CLB STEM THTH ĐHSP" />
+					<span
+						class="logo-static-overlay"
+						id="logo-static-overlay"
+						aria-hidden="true"
+					></span>
+				</div>
+				<div class="title-container">
+					<span class="title-sys-tag">SYS://CLUB_NODE</span>
+					<h1 class="brand-title">
+						<span class="brand-chevron">&gt;</span>
+						CLB STEM THTH ĐHSP
+					</h1>
+				</div>
+			</div>
+			<div class="nav-controls">
+				<div
+					class="nav-map-grid"
+					role="navigation"
+					aria-label="Sơ đồ khu vực"
+				>
+					<button
+						type="button"
+						class="map-node unselectable pressed"
+						id="home-btn"
+						data-target="home"
+					>
+						<span class="node-coord">[0,0]</span>
+						<span class="node-label">Trang chủ</span>
+					</button>
+					<button
+						type="button"
+						class="map-node unselectable"
+						id="event-btn"
+						data-target="event"
+					>
+						<span class="node-coord">[0,1]</span>
+						<span class="node-label">Hoạt động</span>
+					</button>
+					<button
+						type="button"
+						class="map-node unselectable"
+						id="item-btn"
+						data-target="item"
+					>
+						<span class="node-coord">[0,2]</span>
+						<span class="node-label">Sản phẩm</span>
+					</button>
+					<button
+						type="button"
+						class="map-node unselectable"
+						id="software-btn"
+						data-target="software"
+					>
+						<span class="node-coord">[1,0]</span>
+						<span class="node-label">Phần mềm</span>
+					</button>
+					<button
+						type="button"
+						class="map-node unselectable"
+						id="contact-btn"
+						data-target="contact"
+					>
+						<span class="node-coord">[1,1]</span>
+						<span class="node-label">Liên hệ</span>
+					</button>
+					<button
+						type="button"
+						class="map-node unselectable"
+						id="customize-btn"
+						data-target="customize"
+					>
+						<span class="node-coord">[1,2]</span>
+						<span class="node-label">Tùy chỉnh</span>
+					</button>
+				</div>
+				<div class="auth-bay" aria-label="Xác thực thành viên">
+					<div class="auth-bay-bar">
+						<span class="auth-bay-tag">AUTH // PORTAL</span>
+						<span class="auth-bay-status">● RING:3</span>
+					</div>
+					<div class="login-morph" id="login-morph">
+						<button
+							type="button"
+							class="btn btn-primary unselectable"
+							id="login-toggle-btn"
+						>
+							Login
+						</button>
+
+						<form
+							class="login-panel"
+							id="login-form"
+							autocomplete="on"
+						>
+							<div
+								class="panel-scanline-track"
+								aria-hidden="true"
+							>
+								<div class="panel-scanline"></div>
+							</div>
+							<label
+								class="auth-side-switch unselectable"
+								title="Chuyển đổi Đăng nhập / Đăng ký"
+							>
+								<input type="checkbox" id="auth-mode-switch" />
+								<span
+									class="side-switch-track"
+									aria-hidden="true"
+								>
+									<span class="side-switch-thumb"></span>
+								</span>
+								<span class="side-switch-label">REG</span>
+							</label>
+
+							<div class="login-panel-bar">
+								<span id="auth-mode-title">
+									AUTH://MEMBER_LOGIN
+								</span>
+								<button
+									type="button"
+									class="login-close"
+									id="login-close-btn"
+									aria-label="Close login"
+								>
+									✕
+								</button>
+							</div>
+							<div class="login-fields">
+								<input
+									type="email"
+									name="email"
+									placeholder="email@clbstem.vn"
+									required
+								/>
+								<input
+									id="username"
+									class="is-hidden"
+									type="text"
+									name="username"
+									placeholder="username (tên hiển thị)"
+									autocomplete="username"
+								/>
+								<input
+									type="password"
+									name="password"
+									placeholder="••••••••"
+									required
+								/>
+								<label
+									class="session-flag login-only-field unselectable"
+									id="remember-me"
+								>
+									<input type="checkbox" name="remember" />
+									<span class="flag-key">
+										&gt; KEEP_SESSION
+									</span>
+									<span
+										class="flag-state"
+										data-on="[ ENABLED ]"
+										data-off="[ OFF ]"
+									></span>
+								</label>
+								<div class="login-actions">
+									<button
+										type="submit"
+										class="btn btn-primary unselectable"
+										id="auth-submit-btn"
+									>
+										Đăng nhập
+									</button>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<main class="main-container" id="main">
+			<section
+				id="home"
+				class="section-container"
+				data-view-slot="home"
+			></section>
+			<section
+				id="event"
+				class="section-container event-section"
+				data-view-slot="event"
+			></section>
+			<section
+				id="item"
+				class="section-container tv-section"
+				data-view-slot="item"
+			></section>
+			<section
+				id="software"
+				class="section-container item-section"
+				data-view-slot="software"
+			></section>
+			<section
+				id="contact"
+				class="section-container item-section"
+				data-view-slot="contact"
+			></section>
+			<section
+				id="customize"
+				class="section-container item-section"
+				data-view-slot="customize"
+			></section>
+		</main>
+	</body>
+</html>
+<!--🐧🎸-->

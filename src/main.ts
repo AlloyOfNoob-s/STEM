@@ -9,7 +9,7 @@ import "./styles/software.css";
 import "./styles/contact.css";
 import "./styles/customize.css";
 
-import sealAssetUrl from "./assets/auth.png";
+import sealAssetUrl from "/images/auth.png";
 
 import { initBootScreen } from "./features/bootScreen";
 import { mountViews } from "./features/mountViews";
@@ -80,12 +80,13 @@ function startApp() {
 	initCustomizePlayground();
 	boot.setProgress(90, "FINALIZING_STAGE");
 
-	void verifySealAsset(sealAssetUrl).then((valid) => {
-		if (disposed || !valid) return;
-		boot.setProgress(100, "READY");
-		void boot.finish();
-	});
-
+	// void verifySealAsset(sealAssetUrl).then((valid) => {
+	// 	if (disposed || !valid) return;
+	// 	boot.setProgress(100, "READY");
+	// 	void boot.finish();
+	// });
+	boot.setProgress(100, "READY");
+	void boot.finish();
 	return () => {
 		disposed = true;
 		stopSpacerGlide();

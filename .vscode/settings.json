@@ -2,5 +2,6 @@
     "antigravity.enableInlineDiff": true,
     "js/ts.tsdk.path": "node_modules\\typescript",
     "lmstudioCode.permissionMode": "strict",
-    "lmstudioCode.minContextLength": 65536
+    "lmstudioCode.minContextLength": 65536,
+    "python-envs.defaultEnvManager": "ms-python.python:system",
 }

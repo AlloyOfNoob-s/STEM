@@ -12,7 +12,7 @@
 
 <div class="terminal-pane cz-bay-pane">
 	<div class="terminal-pane-bar">
-		<span class="banner-dots">
+		<span class="banner-dots" aria-hidden="true">
 			<i></i>
 			<i></i>
 			<i></i>
@@ -24,188 +24,245 @@
 	<div class="cz-workbench" id="cz-workbench">
 		<!-- TOP DOCKED BENCH BAR -->
 		<div class="cz-dock-bar">
-			<div class="cz-tab-group" role="tablist" aria-label="Nhóm mô-đun tùy chỉnh">
-				<button type="button" class="cz-tab-btn is-active" role="tab" aria-selected="true" data-rack="palette">
-					<span>01</span><strong>PALETTE</strong>
-				</button>
-				<button type="button" class="cz-tab-btn" role="tab" aria-selected="false" data-rack="crt">
-					<span>02</span><strong>CRT &amp; FX</strong>
-				</button>
-				<button type="button" class="cz-tab-btn" role="tab" aria-selected="false" data-rack="motion">
-					<span>03</span><strong>MOTION</strong>
-				</button>
-				<button type="button" class="cz-tab-btn" role="tab" aria-selected="false" data-rack="fit">
-					<span>04</span><strong>FIT &amp; SCALE</strong>
-				</button>
-				<button type="button" class="cz-tab-btn" role="tab" aria-selected="false" data-rack="layout">
-					<span>05</span><strong>LAYOUT &amp; GRID</strong>
-				</button>
-				<button type="button" class="cz-tab-btn" role="tab" aria-selected="false" data-rack="breakers">
-					<span>06</span><strong>BREAKERS</strong>
-				</button>
-				<button type="button" class="cz-tab-btn" role="tab" aria-selected="false" data-rack="lab">
-					<span>07</span><strong>AUDIO &amp; LAB</strong>
-				</button>
-				<button type="button" class="cz-tab-btn" role="tab" aria-selected="false" data-rack="patches">
-					<span>08</span><strong>PATCHES &amp; RAW</strong>
-				</button>
+			<div class="cz-tab-scroll-wrap">
+				<div class="cz-tab-group" role="tablist" aria-label="Nhóm mô-đun tùy chỉnh">
+					<button type="button" id="cz-tab-palette" class="cz-tab-btn is-active" role="tab" aria-selected="true" tabindex="0" data-rack="palette">
+						<span aria-hidden="true">01</span><strong>PALETTE</strong>
+					</button>
+					<button type="button" id="cz-tab-crt" class="cz-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-rack="crt">
+						<span aria-hidden="true">02</span><strong>CRT &amp; FX</strong>
+					</button>
+					<button type="button" id="cz-tab-motion" class="cz-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-rack="motion">
+						<span aria-hidden="true">03</span><strong>MOTION</strong>
+					</button>
+					<button type="button" id="cz-tab-fit" class="cz-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-rack="fit">
+						<span aria-hidden="true">04</span><strong>FIT &amp; SCALE</strong>
+					</button>
+					<button type="button" id="cz-tab-layout" class="cz-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-rack="layout">
+						<span aria-hidden="true">05</span><strong>LAYOUT &amp; GRID</strong>
+					</button>
+					<button type="button" id="cz-tab-breakers" class="cz-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-rack="breakers">
+						<span aria-hidden="true">06</span><strong>BREAKERS</strong>
+					</button>
+					<button type="button" id="cz-tab-lab" class="cz-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-rack="lab">
+						<span aria-hidden="true">07</span><strong>AUDIO &amp; LAB</strong>
+					</button>
+					<button type="button" id="cz-tab-patches" class="cz-tab-btn" role="tab" aria-selected="false" tabindex="-1" data-rack="patches">
+						<span aria-hidden="true">08</span><strong>PATCHES &amp; RAW</strong>
+					</button>
+				</div>
 			</div>
 
-			<div class="cz-quick-toys" aria-label="Công cụ thao tác nhanh">
+			<div class="cz-quick-toys" role="toolbar" aria-label="Công cụ thao tác nhanh">
 				<button
 					type="button"
 					class="cz-toy-btn"
 					id="cz-hold-compare"
-					title="Giữ để so sánh tạm thời với bản gốc"
+					aria-describedby="cz-hold-hint"
 				>
 					HOLD: STOCK
 				</button>
+				<span id="cz-hold-hint" class="cz-sr-only">Giữ chuột hoặc phím Space/Enter để so sánh tạm thời với bản gốc</span>
 				<button
 					type="button"
 					class="cz-toy-btn"
 					id="cz-ping-spring"
-					title="Kích xung thử độ nảy lò xo"
+					aria-label="PING — kích xung thử độ nảy lò xo"
 				>
-					▲ PING
+					<span aria-hidden="true">▲</span> PING
 				</button>
 				<button
 					type="button"
 					class="cz-toy-btn"
 					id="cz-reset-btn"
-					title="Khôi phục mặc định giao diện"
+					aria-label="RESET — khôi phục mặc định giao diện"
 				>
-					↺ RESET
+					<span aria-hidden="true">↺</span> RESET
 				</button>
 			</div>
 		</div>
 
 		<!-- MAIN SPLIT: LEFT SUB-RACK CONTROLS / RIGHT BREAKERS & LIVE SCOPE -->
 		<div class="cz-main-grid">
-			<section class="cz-rack-stage" aria-label="Bảng điều khiển chi tiết">
+			<div class="cz-rack-stage">
 				<!-- [01] PALETTE & TOKENS -->
-				<div class="cz-rack-panel is-active" data-rack-panel="palette">
+				<div
+					id="cz-panel-palette"
+					class="cz-rack-panel is-active"
+					role="tabpanel"
+					aria-labelledby="cz-tab-palette"
+					data-rack-panel="palette"
+				>
 					<div class="cz-panel-head">
-						<span>RACK-01 // COLOR &amp; PHOSPHOR TOKENS</span>
-						<span class="cz-mini-note">LIVE CSS VARS</span>
+						<h3>RACK-01 // COLOR &amp; PHOSPHOR TOKENS</h3>
+						<div class="cz-head-badges">
+							<span class="cz-contrast-badge" id="cz-contrast-badge" aria-live="polite">AA · 14.2:1</span>
+							<span class="cz-mini-note">LIVE CSS VARS</span>
+						</div>
+					</div>
+
+					<div class="cz-bezier-presets" role="group" aria-label="Mẫu bảng màu nhanh">
+						<button type="button" class="cz-chip-btn is-active" data-palette-preset="navy" aria-pressed="true">NAVY CRT</button>
+						<button type="button" class="cz-chip-btn" data-palette-preset="amber" aria-pressed="false">AMBER LAB</button>
+						<button type="button" class="cz-chip-btn" data-palette-preset="phosphor" aria-pressed="false">PHOSPHOR GREEN</button>
+						<button type="button" class="cz-chip-btn" data-palette-preset="crimson" aria-pressed="false">CYBER RED</button>
+						<button type="button" class="cz-chip-btn" data-palette-preset="mono" aria-pressed="false">HIGH MONO</button>
 					</div>
 
 					<div class="cz-swatch-grid">
 						<div class="cz-token-card" data-var="--bg-main" data-default="#030c33">
 							<div class="cz-token-top">
-								<span class="cz-token-name">--bg-main</span>
-								<button type="button" class="cz-pin-btn" data-pin="bg-main" aria-pressed="false" title="Ghim màu">📌</button>
+								<label class="cz-token-name" for="cz-tok-bg-main-hex">--bg-main</label>
+								<button type="button" class="cz-pin-btn" data-pin="bg-main" aria-pressed="false" aria-label="Ghim màu --bg-main">
+									<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 2.2l4 4-2.2 2.2.6 3.4-3-3L5.4 12.6 3.4 10.6 7.2 6.8l-3-3 3.4.6z"/></svg>
+								</button>
 							</div>
 							<div class="cz-token-controls">
-								<input type="color" value="#030c33" aria-label="Chọn màu --bg-main" />
-								<input type="text" value="#030c33" maxlength="9" aria-label="Mã hex --bg-main" />
+								<input type="color" id="cz-tok-bg-main-color" value="#030c33" aria-label="Bảng chọn màu --bg-main" />
+								<input type="text" id="cz-tok-bg-main-hex" value="#030c33" maxlength="9" spellcheck="false" autocomplete="off" />
 							</div>
 						</div>
 
 						<div class="cz-token-card" data-var="--bg-card" data-default="#081548">
 							<div class="cz-token-top">
-								<span class="cz-token-name">--bg-card</span>
-								<button type="button" class="cz-pin-btn" data-pin="bg-card" aria-pressed="false" title="Ghim màu">📌</button>
+								<label class="cz-token-name" for="cz-tok-bg-card-hex">--bg-card</label>
+								<button type="button" class="cz-pin-btn" data-pin="bg-card" aria-pressed="false" aria-label="Ghim màu --bg-card">
+									<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 2.2l4 4-2.2 2.2.6 3.4-3-3L5.4 12.6 3.4 10.6 7.2 6.8l-3-3 3.4.6z"/></svg>
+								</button>
 							</div>
 							<div class="cz-token-controls">
-								<input type="color" value="#081548" aria-label="Chọn màu --bg-card" />
-								<input type="text" value="#081548" maxlength="9" aria-label="Mã hex --bg-card" />
+								<input type="color" id="cz-tok-bg-card-color" value="#081548" aria-label="Bảng chọn màu --bg-card" />
+								<input type="text" id="cz-tok-bg-card-hex" value="#081548" maxlength="9" spellcheck="false" autocomplete="off" />
 							</div>
 						</div>
 
 						<div class="cz-token-card" data-var="--color-primary" data-default="#132ad4">
 							<div class="cz-token-top">
-								<span class="cz-token-name">--color-primary</span>
-								<button type="button" class="cz-pin-btn" data-pin="primary" aria-pressed="false" title="Ghim màu">📌</button>
+								<label class="cz-token-name" for="cz-tok-primary-hex">--color-primary</label>
+								<button type="button" class="cz-pin-btn" data-pin="primary" aria-pressed="false" aria-label="Ghim màu --color-primary">
+									<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 2.2l4 4-2.2 2.2.6 3.4-3-3L5.4 12.6 3.4 10.6 7.2 6.8l-3-3 3.4.6z"/></svg>
+								</button>
 							</div>
 							<div class="cz-token-controls">
-								<input type="color" value="#132ad4" aria-label="Chọn màu --color-primary" />
-								<input type="text" value="#132ad4" maxlength="9" aria-label="Mã hex --color-primary" />
+								<input type="color" id="cz-tok-primary-color" value="#132ad4" aria-label="Bảng chọn màu --color-primary" />
+								<input type="text" id="cz-tok-primary-hex" value="#132ad4" maxlength="9" spellcheck="false" autocomplete="off" />
 							</div>
 						</div>
 
 						<div class="cz-token-card" data-var="--phosphor-led" data-default="#8ac926">
 							<div class="cz-token-top">
-								<span class="cz-token-name">--phosphor-led</span>
-								<button type="button" class="cz-pin-btn" data-pin="phosphor" aria-pressed="false" title="Ghim màu">📌</button>
+								<label class="cz-token-name" for="cz-tok-phosphor-hex">--phosphor-led</label>
+								<button type="button" class="cz-pin-btn" data-pin="phosphor" aria-pressed="false" aria-label="Ghim màu --phosphor-led">
+									<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 2.2l4 4-2.2 2.2.6 3.4-3-3L5.4 12.6 3.4 10.6 7.2 6.8l-3-3 3.4.6z"/></svg>
+								</button>
 							</div>
 							<div class="cz-token-controls">
-								<input type="color" value="#8ac926" aria-label="Chọn màu phosphor LED" />
-								<input type="text" value="#8ac926" maxlength="9" aria-label="Mã hex phosphor LED" />
+								<input type="color" id="cz-tok-phosphor-color" value="#8ac926" aria-label="Bảng chọn màu --phosphor-led" />
+								<input type="text" id="cz-tok-phosphor-hex" value="#8ac926" maxlength="9" spellcheck="false" autocomplete="off" />
 							</div>
 						</div>
 
 						<div class="cz-token-card" data-var="--text-main" data-default="#ffffff">
 							<div class="cz-token-top">
-								<span class="cz-token-name">--text-main</span>
-								<button type="button" class="cz-pin-btn" data-pin="text" aria-pressed="false" title="Ghim màu">📌</button>
+								<label class="cz-token-name" for="cz-tok-text-hex">--text-main</label>
+								<button type="button" class="cz-pin-btn" data-pin="text" aria-pressed="false" aria-label="Ghim màu --text-main">
+									<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 2.2l4 4-2.2 2.2.6 3.4-3-3L5.4 12.6 3.4 10.6 7.2 6.8l-3-3 3.4.6z"/></svg>
+								</button>
 							</div>
 							<div class="cz-token-controls">
-								<input type="color" value="#ffffff" aria-label="Chọn màu --text-main" />
-								<input type="text" value="#ffffff" maxlength="9" aria-label="Mã hex --text-main" />
+								<input type="color" id="cz-tok-text-color" value="#ffffff" aria-label="Bảng chọn màu --text-main" />
+								<input type="text" id="cz-tok-text-hex" value="#ffffff" maxlength="9" spellcheck="false" autocomplete="off" />
 							</div>
 						</div>
 
 						<div class="cz-token-card" data-var="--border-color" data-default="#6b87ff">
 							<div class="cz-token-top">
-								<span class="cz-token-name">--border-color</span>
-								<button type="button" class="cz-pin-btn" data-pin="border" aria-pressed="false" title="Ghim màu">📌</button>
+								<label class="cz-token-name" for="cz-tok-border-hex">--border-color</label>
+								<button type="button" class="cz-pin-btn" data-pin="border" aria-pressed="false" aria-label="Ghim màu --border-color">
+									<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 2.2l4 4-2.2 2.2.6 3.4-3-3L5.4 12.6 3.4 10.6 7.2 6.8l-3-3 3.4.6z"/></svg>
+								</button>
 							</div>
 							<div class="cz-token-controls">
-								<input type="color" value="#6b87ff" aria-label="Chọn màu --border-color" />
-								<input type="text" value="#6b87ff" maxlength="9" aria-label="Mã hex --border-color" />
+								<input type="color" id="cz-tok-border-color" value="#6b87ff" aria-label="Bảng chọn màu --border-color" />
+								<input type="text" id="cz-tok-border-hex" value="#6b87ff" maxlength="9" spellcheck="false" autocomplete="off" />
+							</div>
+						</div>
+					</div>
+
+					<div class="cz-specimen-card" aria-label="Xem trước bảng màu trên giao diện mẫu">
+						<div class="cz-specimen-head">
+							<span>LIVE_UI_SPECIMEN</span>
+							<span class="cz-specimen-dot"><span aria-hidden="true">●</span> PREVIEW</span>
+						</div>
+						<div class="cz-specimen-body">
+							<div class="cz-specimen-copy">
+								<strong>CLB STEM // Token Preview</strong>
+								<p>Độ tương phản, viền và màu nhấn cập nhật trực tiếp. Ghim (<span aria-hidden="true">✦</span>) màu muốn giữ khi đổi preset.</p>
+							</div>
+							<div class="cz-specimen-actions" aria-hidden="true">
+								<span class="cz-spec-pill is-primary">PRIMARY</span>
+								<span class="cz-spec-pill is-led">SIGNAL_OK</span>
+								<span class="cz-spec-pill is-outline">BORDER</span>
 							</div>
 						</div>
 					</div>
 				</div>
 
 				<!-- [02] CRT & FX -->
-				<div class="cz-rack-panel" data-rack-panel="crt">
+				<div
+					id="cz-panel-crt"
+					class="cz-rack-panel"
+					role="tabpanel"
+					aria-labelledby="cz-tab-crt"
+					hidden="until-found"
+					data-rack-panel="crt"
+				>
 					<div class="cz-panel-head">
-						<span>RACK-02 // CRT SCANLINES, BLOOM &amp; SIGNAL FX</span>
+						<h3>RACK-02 // CRT SCANLINES, BLOOM &amp; SIGNAL FX</h3>
 						<span class="cz-mini-note">LIVE CRT PREVIEW</span>
 					</div>
 
 					<div class="cz-sliders-col cz-two-col">
-						<label class="cz-slider-row">
+						<label class="cz-slider-row" for="cz-scanline">
 							<span class="cz-slider-top">
 								<strong>SCANLINE OPACITY</strong>
-								<span id="cz-scanline-val">35%</span>
+								<output id="cz-scanline-val" for="cz-scanline">35%</output>
 							</span>
 							<input type="range" id="cz-scanline" min="0" max="100" step="5" value="35" />
 						</label>
 
-						<label class="cz-slider-row">
+						<label class="cz-slider-row" for="cz-glow">
 							<span class="cz-slider-top">
 								<strong>CRT GLOW / BLOOM</strong>
-								<span id="cz-glow-val">60%</span>
+								<output id="cz-glow-val" for="cz-glow">60%</output>
 							</span>
 							<input type="range" id="cz-glow" min="0" max="100" step="5" value="60" />
 						</label>
 
-						<label class="cz-slider-row">
+						<label class="cz-slider-row" for="cz-contrast">
 							<span class="cz-slider-top">
 								<strong>CONTRAST BOOST</strong>
-								<span id="cz-contrast-val">100%</span>
+								<output id="cz-contrast-val" for="cz-contrast">100%</output>
 							</span>
 							<input type="range" id="cz-contrast" min="80" max="135" step="5" value="100" />
 						</label>
 
-						<label class="cz-slider-row">
+						<label class="cz-slider-row" for="cz-sat">
 							<span class="cz-slider-top">
 								<strong>SATURATION</strong>
-								<span id="cz-sat-val">100%</span>
+								<output id="cz-sat-val" for="cz-sat">100%</output>
 							</span>
 							<input type="range" id="cz-sat" min="50" max="150" step="5" value="100" />
 						</label>
 					</div>
 
-					<div class="cz-toggle-pills">
+					<div class="cz-toggle-pills" role="group" aria-label="Hiệu ứng CRT">
 						<button type="button" class="cz-pill-toggle is-on" data-flag="scanlines" data-label="SCANLINES" aria-pressed="true">SCANLINES: ON</button>
 						<button type="button" class="cz-pill-toggle is-on" data-flag="surge" data-label="MODE SURGE" aria-pressed="true">MODE SURGE: ON</button>
 						<button type="button" class="cz-pill-toggle is-on" data-flag="vignette" data-label="VIGNETTE" aria-pressed="true">VIGNETTE: ON</button>
 					</div>
 
-					<div class="cz-crt-demo" aria-label="Ví dụ màn hình CRT trực tiếp">
+					<figure class="cz-crt-demo">
 						<div class="cz-crt-bezel">
 							<div class="cz-crt-screen">
 								<div class="cz-crt-scanlines" aria-hidden="true"></div>
@@ -213,7 +270,7 @@
 								<div class="cz-crt-content">
 									<div class="cz-crt-top">
 										<span>CH-02 // PHOSPHOR_TEST</span>
-										<span class="cz-crt-led">● SIGNAL_LOCK</span>
+										<span class="cz-crt-led"><span aria-hidden="true">●</span> SIGNAL_LOCK</span>
 									</div>
 									<div class="cz-crt-bars" aria-hidden="true">
 										<span></span><span></span><span></span><span></span><span></span><span></span>
@@ -222,273 +279,470 @@
 								</div>
 							</div>
 						</div>
-					</div>
+						<figcaption class="cz-sr-only">Màn hình CRT xem trước trực tiếp phản ánh độ mờ scanline, bloom, độ tương phản và độ bão hòa màu.</figcaption>
+					</figure>
 				</div>
 
 				<!-- [03] MOTION & BEZIER -->
-				<div class="cz-rack-panel" data-rack-panel="motion">
+				<div
+					id="cz-panel-motion"
+					class="cz-rack-panel"
+					role="tabpanel"
+					aria-labelledby="cz-tab-motion"
+					hidden="until-found"
+					data-rack-panel="motion"
+				>
 					<div class="cz-panel-head">
-						<span>RACK-03 // FULL CUBIC-BEZIER &amp; OVERSHOOT LAB</span>
+						<h3>RACK-03 // FULL CUBIC-BEZIER &amp; OVERSHOOT LAB</h3>
 						<span class="cz-mini-note" id="cz-bezier-readout">cubic-bezier(0.075, 0.820, 0.165, 1.500)</span>
 					</div>
 
 					<div class="cz-bezier-presets" role="group" aria-label="Mẫu đường cong Bezier nhanh">
-						<button type="button" class="cz-chip-btn is-active" data-bezier="0.075,0.82,0.165,1.5">CLUB SPRING (1.5x)</button>
-						<button type="button" class="cz-chip-btn" data-bezier="0.22,1.15,0.36,1.0">LOW OVERSHOOT</button>
-						<button type="button" class="cz-chip-btn" data-bezier="0.18,1.55,0.22,1.85">WILD BOUNCE</button>
-						<button type="button" class="cz-chip-btn" data-bezier="0.35,-0.35,0.25,1.25">ANTICIPATE + SNAP</button>
-						<button type="button" class="cz-chip-btn" data-bezier="0.25,0.1,0.25,1.0">SMOOTH EASE</button>
+						<button type="button" class="cz-chip-btn is-active" data-bezier="0.075,0.82,0.165,1.5" aria-pressed="true">CLUB SPRING (1.5x)</button>
+						<button type="button" class="cz-chip-btn" data-bezier="0.22,1.15,0.36,1.0" aria-pressed="false">LOW OVERSHOOT</button>
+						<button type="button" class="cz-chip-btn" data-bezier="0.18,1.55,0.22,1.85" aria-pressed="false">WILD BOUNCE</button>
+						<button type="button" class="cz-chip-btn" data-bezier="0.35,-0.35,0.25,1.25" aria-pressed="false">ANTICIPATE + SNAP</button>
+						<button type="button" class="cz-chip-btn" data-bezier="0.25,0.1,0.25,1.0" aria-pressed="false">SMOOTH EASE</button>
 					</div>
 
 					<div class="cz-physics-layout">
 						<div class="cz-sliders-col cz-two-col">
-							<label class="cz-slider-row">
+							<label class="cz-slider-row" for="cz-x1">
 								<span class="cz-slider-top">
 									<strong>P1.X (TIME IN)</strong>
-									<span id="cz-x1-val">0.075</span>
+									<output id="cz-x1-val" for="cz-x1">0.075</output>
 								</span>
 								<input type="range" id="cz-x1" min="0" max="1" step="0.005" value="0.075" />
 							</label>
 
-							<label class="cz-slider-row">
+							<label class="cz-slider-row" for="cz-y1">
 								<span class="cz-slider-top">
 									<strong>P1.Y (LIFT / DIP)</strong>
-									<span id="cz-y1-val">0.820</span>
+									<output id="cz-y1-val" for="cz-y1">0.820</output>
 								</span>
 								<input type="range" id="cz-y1" min="-1.5" max="2.5" step="0.01" value="0.82" />
 							</label>
 
-							<label class="cz-slider-row">
+							<label class="cz-slider-row" for="cz-x2">
 								<span class="cz-slider-top">
 									<strong>P2.X (SETTLE TIME)</strong>
-									<span id="cz-x2-val">0.165</span>
+									<output id="cz-x2-val" for="cz-x2">0.165</output>
 								</span>
 								<input type="range" id="cz-x2" min="0" max="1" step="0.005" value="0.165" />
 							</label>
 
-							<label class="cz-slider-row">
+							<label class="cz-slider-row" for="cz-y2">
 								<span class="cz-slider-top">
 									<strong>P2.Y (OVERSHOOT)</strong>
-									<span id="cz-y2-val">1.500</span>
+									<output id="cz-y2-val" for="cz-y2">1.500</output>
 								</span>
 								<input type="range" id="cz-y2" min="-1.5" max="2.8" step="0.01" value="1.5" />
 							</label>
 
-							<label class="cz-slider-row">
+							<label class="cz-slider-row" for="cz-overshoot">
 								<span class="cz-slider-top">
 									<strong>OVERSHOOT MULTIPLIER</strong>
-									<span id="cz-overshoot-val">1.00x</span>
+									<output id="cz-overshoot-val" for="cz-overshoot">1.00x</output>
 								</span>
 								<input type="range" id="cz-overshoot" min="0.25" max="2.0" step="0.05" value="1" />
 							</label>
 
-							<label class="cz-slider-row">
+							<label class="cz-slider-row" for="cz-duration">
 								<span class="cz-slider-top">
 									<strong>DURATION</strong>
-									<span id="cz-duration-val">220ms</span>
+									<output id="cz-duration-val" for="cz-duration">220ms</output>
 								</span>
 								<input type="range" id="cz-duration" min="60" max="900" step="20" value="220" />
 							</label>
 
-							<label class="cz-slider-row">
+							<label class="cz-slider-row cz-span-two" for="cz-delay">
 								<span class="cz-slider-top">
 									<strong>DELAY</strong>
-									<span id="cz-delay-val">0ms</span>
+									<output id="cz-delay-val" for="cz-delay">0ms</output>
 								</span>
 								<input type="range" id="cz-delay" min="0" max="300" step="10" value="0" />
 							</label>
 						</div>
 
-						<div class="cz-scope-box" aria-label="Biểu đồ đường cong Cubic Bezier">
+						<div class="cz-scope-box">
 							<div class="cz-scope-head">
 								<span>BEZIER_SCOPE // DRAG P1 &amp; P2</span>
-								<span id="cz-scope-peak">Y2: 1.50</span>
+								<output id="cz-scope-peak">Y2: 1.50</output>
 							</div>
-							<svg id="cz-curve-svg" viewBox="0 0 180 120" class="cz-curve-svg" role="img" aria-label="Interactive Cubic Bezier curve">
-								<line x1="16" y1="86" x2="164" y2="86" class="cz-axis-line" />
-								<line x1="16" y1="36" x2="164" y2="36" class="cz-ref-line" />
-								<line id="cz-handle1-line" x1="16" y1="86" x2="27" y2="45" class="cz-handle-line" />
-								<line id="cz-handle2-line" x1="164" y1="36" x2="40" y2="11" class="cz-handle-line" />
+							<svg id="cz-curve-svg" viewBox="0 0 180 120" class="cz-curve-svg" role="group" aria-label="Biểu đồ đường cong Cubic Bezier tương tác. Kéo hoặc dùng phím mũi tên trên điểm P1 và P2.">
+								<g class="cz-scope-grid" aria-hidden="true">
+									<line x1="16" y1="61" x2="164" y2="61" class="cz-grid-line" />
+									<line x1="53" y1="16" x2="53" y2="104" class="cz-grid-line" />
+									<line x1="90" y1="16" x2="90" y2="104" class="cz-grid-line" />
+									<line x1="127" y1="16" x2="127" y2="104" class="cz-grid-line" />
+									<line x1="16" y1="86" x2="164" y2="36" class="cz-diag-line" />
+									<line x1="16" y1="86" x2="164" y2="86" class="cz-axis-line" />
+									<line x1="16" y1="36" x2="164" y2="36" class="cz-ref-line" />
+									<text x="6" y="89" class="cz-axis-label">0</text>
+									<text x="6" y="39" class="cz-axis-label">1</text>
+									<text x="166" y="39" class="cz-axis-label">1,1</text>
+								</g>
+								<line id="cz-handle1-line" x1="16" y1="86" x2="27" y2="45" class="cz-handle-line" aria-hidden="true" />
+								<line id="cz-handle2-line" x1="164" y1="36" x2="40" y2="11" class="cz-handle-line" aria-hidden="true" />
 								<path
 									id="cz-curve-path"
 									d="M 16 86 C 27 45, 40 11, 164 36"
 									class="cz-curve-trace"
+									aria-hidden="true"
 								/>
-								<circle id="cz-p1-dot" cx="27" cy="45" r="3.5" class="cz-p1-dot" />
-								<circle id="cz-p2-dot" cx="40" cy="11" r="3.5" class="cz-curve-dot" />
+								<circle cx="16" cy="86" r="2.5" class="cz-anchor-dot" aria-hidden="true" />
+								<circle cx="164" cy="36" r="2.5" class="cz-anchor-dot" aria-hidden="true" />
+								<circle
+									id="cz-p1-dot"
+									cx="27"
+									cy="45"
+									r="4.5"
+									class="cz-p1-dot"
+									tabindex="0"
+									role="button"
+									aria-roledescription="điểm điều khiển"
+									aria-label="Điểm P1 — dùng phím mũi tên để chỉnh, giữ Shift để bước lớn"
+									aria-valuetext="X 0.075, Y 0.820"
+								/>
+								<circle
+									id="cz-p2-dot"
+									cx="40"
+									cy="11"
+									r="4.5"
+									class="cz-curve-dot"
+									tabindex="0"
+									role="button"
+									aria-roledescription="điểm điều khiển"
+									aria-label="Điểm P2 — dùng phím mũi tên để chỉnh, giữ Shift để bước lớn"
+									aria-valuetext="X 0.165, Y 1.500"
+								/>
 							</svg>
+							<div class="cz-scope-legend" aria-hidden="true">
+								<span class="cz-legend-p1">● P1</span>
+								<span class="cz-legend-p2">● P2</span>
+								<span class="cz-legend-hint">Arrow keys · Shift ×5</span>
+							</div>
 						</div>
 					</div>
 
 					<div class="cz-bezier-custom-row">
+						<label for="cz-bezier-input" class="cz-sr-only">Nhập trực tiếp chuỗi cubic-bezier</label>
 						<input
 							type="text"
 							id="cz-bezier-input"
 							value="cubic-bezier(0.075, 0.820, 0.165, 1.500)"
-							aria-label="Nhập trực tiếp chuỗi cubic-bezier"
+							spellcheck="false"
+							autocomplete="off"
 						/>
 						<button type="button" class="cz-tiny-btn" id="cz-apply-bezier">SET CURVE</button>
 						<button type="button" class="cz-tiny-btn" id="cz-test-motion">TEST PUCK</button>
 					</div>
 
-					<div class="cz-toggle-pills">
+					<div class="cz-toggle-pills" role="group" aria-label="Tùy chọn chuyển động">
 						<button type="button" class="cz-pill-toggle is-on" data-flag="springs" data-label="SPRING EASE" aria-pressed="true">SPRING EASE: ON</button>
 						<button type="button" class="cz-pill-toggle" data-flag="flat-motion" data-label="FLAT MOTION" aria-pressed="false">FLAT MOTION: OFF</button>
 					</div>
 				</div>
 
 				<!-- [04] FIT & SCALE -->
-				<div class="cz-rack-panel" data-rack-panel="fit">
+				<div
+					id="cz-panel-fit"
+					class="cz-rack-panel"
+					role="tabpanel"
+					aria-labelledby="cz-tab-fit"
+					hidden="until-found"
+					data-rack-panel="fit"
+				>
 					<div class="cz-panel-head">
-						<span>RACK-04 // FIT ANYTHING, SCALE &amp; VIEWPORT</span>
+						<h3>RACK-04 // FIT ANYTHING, SCALE &amp; VIEWPORT</h3>
 						<span class="cz-mini-note">LIVE FIT PREVIEW</span>
 					</div>
 
-					<div class="cz-fit-presets">
-						<button type="button" class="cz-chip-btn is-active" data-fit-mode="100vh">100VH LOCKED</button>
-						<button type="button" class="cz-chip-btn" data-fit-mode="fluid">AUTO / SCROLLABLE</button>
-						<button type="button" class="cz-chip-btn" data-fit-mode="compact">COMPACT DENSITY</button>
-						<button type="button" class="cz-chip-btn" data-fit-mode="narrow-fit">NARROW / SPLIT FIT</button>
+					<div class="cz-fit-presets" role="group" aria-label="Chế độ hiển thị khung nhìn">
+						<button type="button" class="cz-chip-btn is-active" data-fit-mode="100vh" aria-pressed="true">100VH LOCKED</button>
+						<button type="button" class="cz-chip-btn" data-fit-mode="fluid" aria-pressed="false">AUTO / SCROLLABLE</button>
+						<button type="button" class="cz-chip-btn" data-fit-mode="compact" aria-pressed="false">COMPACT DENSITY</button>
+						<button type="button" class="cz-chip-btn" data-fit-mode="narrow-fit" aria-pressed="false">NARROW / SPLIT FIT</button>
 					</div>
 
 					<div class="cz-sliders-col cz-two-col">
-						<label class="cz-slider-row">
+						<label class="cz-slider-row" for="cz-scale">
 							<span class="cz-slider-top">
 								<strong>UI SCALE</strong>
-								<span id="cz-scale-val">1.00x</span>
+								<output id="cz-scale-val" for="cz-scale">1.00x</output>
 							</span>
 							<input type="range" id="cz-scale" min="0.8" max="1.15" step="0.01" value="1" />
 						</label>
 
-						<label class="cz-slider-row">
+						<label class="cz-slider-row" for="cz-font-scale">
 							<span class="cz-slider-top">
 								<strong>FONT SCALE</strong>
-								<span id="cz-font-scale-val">1.00x</span>
+								<output id="cz-font-scale-val" for="cz-font-scale">1.00x</output>
 							</span>
 							<input type="range" id="cz-font-scale" min="0.8" max="1.25" step="0.05" value="1" />
 						</label>
 					</div>
-				</div>
 
-				<!-- [05] LAYOUT & GRID -->
-				<div class="cz-rack-panel" data-rack-panel="layout">
-					<div class="cz-panel-head">
-						<span>RACK-05 // CORNERS, BORDERS, GAPS &amp; SPLIT</span>
-						<span class="cz-mini-note">GEOMETRY TOKENS</span>
-					</div>
-
-					<div class="cz-sliders-col cz-two-col">
-						<label class="cz-slider-row">
-							<span class="cz-slider-top">
-								<strong>CORNER RADIUS</strong>
-								<span id="cz-radius-val">10px</span>
-							</span>
-							<input type="range" id="cz-radius" min="0" max="24" step="1" value="10" />
-						</label>
-
-						<label class="cz-slider-row">
-							<span class="cz-slider-top">
-								<strong>BORDER WEIGHT</strong>
-								<span id="cz-border-val">2px</span>
-							</span>
-							<input type="range" id="cz-border" min="1" max="6" step="1" value="2" />
-						</label>
-
-						<label class="cz-slider-row">
-							<span class="cz-slider-top">
-								<strong>RACK GAP</strong>
-								<span id="cz-gap-val">0.85rem</span>
-							</span>
-							<input type="range" id="cz-gap" min="0.25" max="1.6" step="0.05" value="0.85" />
-						</label>
-
-						<label class="cz-slider-row">
-							<span class="cz-slider-top">
-								<strong>PANE PADDING</strong>
-								<span id="cz-pad-val">0.80rem</span>
-							</span>
-							<input type="range" id="cz-pad" min="0.3" max="1.5" step="0.05" value="0.8" />
-						</label>
-					</div>
-				</div>
-
-				<!-- [06] BREAKERS -->
-				<div class="cz-rack-panel" data-rack-panel="breakers">
-					<div class="cz-panel-head">
-						<span>RACK-06 // MODULE CIRCUIT BREAKERS</span>
-						<span class="cz-mini-note">SYNCED WITH SIDE RAIL</span>
-					</div>
-
-					<div class="cz-toggle-pills">
-						<button type="button" class="cz-pill-toggle is-on" data-flag="nav-bus" data-label="NAV_BUS_STRIP" aria-pressed="true">NAV_BUS_STRIP: ON</button>
-						<button type="button" class="cz-pill-toggle is-on" data-flag="logo-crt" data-label="LOGO_CRT_NOISE" aria-pressed="true">LOGO_CRT_NOISE: ON</button>
-						<button type="button" class="cz-pill-toggle is-on" data-flag="vfo-scale" data-label="TX_VFO_SCALE" aria-pressed="true">TX_VFO_SCALE: ON</button>
-						<button type="button" class="cz-pill-toggle is-on" data-flag="tx-guide" data-label="TX_GUIDE_CARD" aria-pressed="true">TX_GUIDE_CARD: ON</button>
-						<button type="button" class="cz-pill-toggle" data-flag="high-contrast" data-label="HIGH_CONTRAST" aria-pressed="false">HIGH_CONTRAST: OFF</button>
-					</div>
-				</div>
-
-				<!-- [07] AUDIO & LAB -->
-				<div class="cz-rack-panel" data-rack-panel="lab">
-					<div class="cz-panel-head">
-						<span>RACK-07 // DETENT AUDIO &amp; BENCH DIAGNOSTICS</span>
-						<span class="cz-mini-note">WEB_AUDIO_TICK</span>
-					</div>
-
-					<div class="cz-sliders-col">
-						<label class="cz-slider-row">
-							<span class="cz-slider-top">
-								<strong>DETENT CLICK GAIN</strong>
-								<span id="cz-sfx-gain-val">25%</span>
-							</span>
-							<input type="range" id="cz-sfx-gain" min="0" max="100" step="5" value="25" />
-						</label>
-						<div class="cz-toggle-pills">
-							<button type="button" class="cz-pill-toggle" data-flag="click-sfx" data-label="DETENT SFX" aria-pressed="false">DETENT SFX: OFF</button>
-							<button type="button" class="cz-pill-toggle is-on" data-flag="patch-log" data-label="PATCH LOG" aria-pressed="true">PATCH LOG: ON</button>
+					<div class="cz-fit-preview" aria-label="Sơ đồ bố cục khung nhìn xem trước">
+						<div class="cz-preview-head">
+							<span>VIEWPORT_SCHEMATIC</span>
+							<output id="cz-fit-summary">100VH // 1.00× UI · 1.00× TXT</output>
+						</div>
+						<div class="cz-vp-frame">
+							<div class="cz-vp-bar" aria-hidden="true">
+								<i></i><i></i><i></i>
+								<span>CLB_STEM_VIEWPORT</span>
+							</div>
+							<div class="cz-vp-body" aria-hidden="true">
+								<div class="cz-vp-main">
+									<div class="cz-vp-line is-title"></div>
+									<div class="cz-vp-line"></div>
+									<div class="cz-vp-line is-short"></div>
+								</div>
+								<div class="cz-vp-side">
+									<div></div>
+									<div></div>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
 
-				<!-- [08] PATCHES & RAW -->
-				<div class="cz-rack-panel" data-rack-panel="patches">
+				<!-- [05] LAYOUT & GRID -->
+				<div
+					id="cz-panel-layout"
+					class="cz-rack-panel"
+					role="tabpanel"
+					aria-labelledby="cz-tab-layout"
+					hidden="until-found"
+					data-rack-panel="layout"
+				>
 					<div class="cz-panel-head">
-						<span>RACK-08 // SESSION SLOTS, JSON &amp; RAW CSS</span>
+						<h3>RACK-05 // CORNERS, BORDERS, GAPS &amp; SPLIT</h3>
+						<span class="cz-mini-note">GEOMETRY TOKENS</span>
+					</div>
+
+					<div class="cz-sliders-col cz-two-col">
+						<label class="cz-slider-row" for="cz-radius">
+							<span class="cz-slider-top">
+								<strong>CORNER RADIUS</strong>
+								<output id="cz-radius-val" for="cz-radius">10px</output>
+							</span>
+							<input type="range" id="cz-radius" min="0" max="24" step="1" value="10" />
+						</label>
+
+						<label class="cz-slider-row" for="cz-border">
+							<span class="cz-slider-top">
+								<strong>BORDER WEIGHT</strong>
+								<output id="cz-border-val" for="cz-border">2px</output>
+							</span>
+							<input type="range" id="cz-border" min="1" max="6" step="1" value="2" />
+						</label>
+
+						<label class="cz-slider-row" for="cz-gap">
+							<span class="cz-slider-top">
+								<strong>RACK GAP</strong>
+								<output id="cz-gap-val" for="cz-gap">0.85rem</output>
+							</span>
+							<input type="range" id="cz-gap" min="0.25" max="1.6" step="0.05" value="0.85" />
+						</label>
+
+						<label class="cz-slider-row" for="cz-pad">
+							<span class="cz-slider-top">
+								<strong>PANE PADDING</strong>
+								<output id="cz-pad-val" for="cz-pad">0.80rem</output>
+							</span>
+							<input type="range" id="cz-pad" min="0.3" max="1.5" step="0.05" value="0.8" />
+						</label>
+					</div>
+
+					<div class="cz-geo-preview" aria-label="Mẫu hình học phản ánh bán kính, viền, khoảng cách và đệm">
+						<div class="cz-preview-head">
+							<span>GEOMETRY_SPECIMEN</span>
+							<output id="cz-geo-summary">R:10px · B:2px · G:0.85rem · P:0.80rem</output>
+						</div>
+						<div class="cz-geo-grid" aria-hidden="true">
+							<div class="cz-geo-tile">
+								<span class="cz-geo-tag">BOX_01</span>
+								<span class="cz-geo-sub">RADIUS + BORDER</span>
+							</div>
+							<div class="cz-geo-tile">
+								<span class="cz-geo-tag">BOX_02</span>
+								<span class="cz-geo-sub">GAP + PADDING</span>
+							</div>
+							<div class="cz-geo-tile is-wide">
+								<span class="cz-geo-tag">CONTAINER_SPAN</span>
+								<span class="cz-geo-sub">LIVE TOKEN SYNC</span>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- [06] BREAKERS -->
+				<div
+					id="cz-panel-breakers"
+					class="cz-rack-panel"
+					role="tabpanel"
+					aria-labelledby="cz-tab-breakers"
+					hidden="until-found"
+					data-rack-panel="breakers"
+				>
+					<div class="cz-panel-head">
+						<h3>RACK-06 // MODULE CIRCUIT BREAKERS</h3>
+						<span class="cz-mini-note">SYNCED WITH SIDE RAIL</span>
+					</div>
+
+					<div class="cz-breaker-matrix" role="group" aria-label="Bật tắt mô-đun giao diện">
+						<button type="button" class="cz-module-card is-on" data-flag="nav-bus" data-label="NAV_BUS_STRIP" aria-pressed="true">
+							<span class="cz-module-head">
+								<strong>NAV_BUS_STRIP</strong>
+								<span class="cz-module-state">ON</span>
+							</span>
+							<span class="cz-module-desc">Thanh điều hướng sơ đồ [0,0]–[1,2] trên đầu trang.</span>
+						</button>
+
+						<button type="button" class="cz-module-card is-on" data-flag="logo-crt" data-label="LOGO_CRT_NOISE" aria-pressed="true">
+							<span class="cz-module-head">
+								<strong>LOGO_CRT_NOISE</strong>
+								<span class="cz-module-state">ON</span>
+							</span>
+							<span class="cz-module-desc">Lớp nhiễu scanline phủ trên biểu trưng CLB.</span>
+						</button>
+
+						<button type="button" class="cz-module-card is-on" data-flag="vfo-scale" data-label="TX_VFO_SCALE" aria-pressed="true">
+							<span class="cz-module-head">
+								<strong>TX_VFO_SCALE</strong>
+								<span class="cz-module-state">ON</span>
+							</span>
+							<span class="cz-module-desc">Thước tần số VFO ở mục Liên hệ.</span>
+						</button>
+
+						<button type="button" class="cz-module-card is-on" data-flag="tx-guide" data-label="TX_GUIDE_CARD" aria-pressed="true">
+							<span class="cz-module-head">
+								<strong>TX_GUIDE_CARD</strong>
+								<span class="cz-module-state">ON</span>
+							</span>
+							<span class="cz-module-desc">Thẻ hướng dẫn gửi tín hiệu tại trang Liên hệ.</span>
+						</button>
+
+						<button type="button" class="cz-module-card" data-flag="high-contrast" data-label="HIGH_CONTRAST" aria-pressed="false">
+							<span class="cz-module-head">
+								<strong>HIGH_CONTRAST</strong>
+								<span class="cz-module-state">OFF</span>
+							</span>
+							<span class="cz-module-desc">Tăng độ nét đường viền và nhãn trên toàn bảng.</span>
+						</button>
+					</div>
+				</div>
+
+				<!-- [07] AUDIO & LAB -->
+				<div
+					id="cz-panel-lab"
+					class="cz-rack-panel"
+					role="tabpanel"
+					aria-labelledby="cz-tab-lab"
+					hidden="until-found"
+					data-rack-panel="lab"
+				>
+					<div class="cz-panel-head">
+						<h3>RACK-07 // DETENT AUDIO &amp; BENCH DIAGNOSTICS</h3>
+						<span class="cz-mini-note">WEB_AUDIO_TICK</span>
+					</div>
+
+					<div class="cz-sliders-col">
+						<label class="cz-slider-row" for="cz-sfx-gain">
+							<span class="cz-slider-top">
+								<strong>DETENT CLICK GAIN</strong>
+								<output id="cz-sfx-gain-val" for="cz-sfx-gain">25%</output>
+							</span>
+							<input type="range" id="cz-sfx-gain" min="0" max="100" step="5" value="25" />
+						</label>
+						<div class="cz-toggle-pills" role="group" aria-label="Âm thanh và nhật ký">
+							<button type="button" class="cz-pill-toggle" data-flag="click-sfx" data-label="DETENT SFX" aria-pressed="false">DETENT SFX: OFF</button>
+							<button type="button" class="cz-pill-toggle is-on" data-flag="patch-log" data-label="PATCH LOG" aria-pressed="true">PATCH LOG: ON</button>
+							<button type="button" class="cz-tiny-btn" id="cz-test-tick">TEST TICK</button>
+						</div>
+					</div>
+
+					<dl class="cz-diag-grid" aria-label="Thông số chẩn đoán hiện tại">
+						<div class="cz-diag-tile">
+							<dt>ACTIVE_RACK</dt>
+							<dd id="cz-diag-rack">PALETTE</dd>
+						</div>
+						<div class="cz-diag-tile">
+							<dt>FIT_MODE</dt>
+							<dd id="cz-diag-fit">100VH</dd>
+						</div>
+						<div class="cz-diag-tile">
+							<dt>MOTION_TIMING</dt>
+							<dd id="cz-diag-motion">220ms / 0ms</dd>
+						</div>
+						<div class="cz-diag-tile">
+							<dt>CONTRAST_CHECK</dt>
+							<dd id="cz-diag-contrast">AAA · 17.5:1</dd>
+						</div>
+						<div class="cz-diag-tile">
+							<dt>AUDIO_ENGINE</dt>
+							<dd id="cz-diag-audio">MUTED · 25%</dd>
+						</div>
+						<div class="cz-diag-tile">
+							<dt>BREAKERS_ON</dt>
+							<dd id="cz-diag-breakers">4 / 5</dd>
+						</div>
+					</dl>
+				</div>
+
+				<!-- [08] PATCHES & RAW -->
+				<div
+					id="cz-panel-patches"
+					class="cz-rack-panel"
+					role="tabpanel"
+					aria-labelledby="cz-tab-patches"
+					hidden="until-found"
+					data-rack-panel="patches"
+				>
+					<div class="cz-panel-head">
+						<h3>RACK-08 // SESSION SLOTS, JSON &amp; RAW CSS</h3>
 						<span class="cz-mini-note">EPHEMERAL // NO SAVE</span>
 					</div>
 
-					<div class="cz-slot-row">
-						<button type="button" class="cz-slot-btn is-active" data-slot="SLOT-1">SLOT-1 // NAVY_CRT</button>
-						<button type="button" class="cz-slot-btn" data-slot="SLOT-2">SLOT-2 // AMBER_LAB</button>
-						<button type="button" class="cz-slot-btn" data-slot="SLOT-3">SLOT-3 // TIGHT_FIT</button>
-						<button type="button" class="cz-slot-btn" data-slot="SLOT-4">SLOT-4 // CUSTOM</button>
+					<div class="cz-slot-row" role="group" aria-label="Khe cấu hình phiên hiện tại">
+						<button type="button" class="cz-slot-btn is-active" data-slot="SLOT-1" aria-pressed="true">SLOT-1 // NAVY_CRT</button>
+						<button type="button" class="cz-slot-btn" data-slot="SLOT-2" aria-pressed="false">SLOT-2 // AMBER_LAB</button>
+						<button type="button" class="cz-slot-btn" data-slot="SLOT-3" aria-pressed="false">SLOT-3 // TIGHT_FIT</button>
+						<button type="button" class="cz-slot-btn" data-slot="SLOT-4" aria-pressed="false">SLOT-4 // CUSTOM</button>
+					</div>
+
+					<div class="cz-diff-strip">
+						<span>SESSION_STATUS // <strong id="cz-diff-count">0 modified</strong></span>
+						<span>TARGET // LIVE_CSS_VARS</span>
 					</div>
 
 					<div class="cz-raw-grid">
 						<div class="cz-raw-box">
 							<div class="cz-raw-head">
-								<span>LIVE_STATE_JSON</span>
-								<button type="button" class="cz-tiny-btn" id="cz-copy-json">COPY</button>
+								<label for="cz-json-editor">LIVE_STATE_JSON</label>
+								<button type="button" class="cz-tiny-btn" id="cz-copy-json">COPY<span class="cz-sr-only"> JSON state</span></button>
 							</div>
-							<textarea id="cz-json-editor" rows="4" spellcheck="false"></textarea>
+							<textarea id="cz-json-editor" rows="5" spellcheck="false" readonly></textarea>
 						</div>
 
 						<div class="cz-raw-box">
 							<div class="cz-raw-head">
-								<span>RAW_CSS_OVERRIDE</span>
-								<button type="button" class="cz-tiny-btn" id="cz-apply-css">APPLY</button>
+								<label for="cz-css-editor">RAW_CSS_OVERRIDE</label>
+								<button type="button" class="cz-tiny-btn" id="cz-apply-css">APPLY<span class="cz-sr-only"> raw CSS override</span></button>
 							</div>
-							<textarea id="cz-css-editor" rows="4" spellcheck="false" placeholder="/* VD: .cz-rack-stage { border-style: dashed; } */"></textarea>
+							<textarea id="cz-css-editor" rows="5" spellcheck="false" placeholder="/* VD: .cz-rack-stage { border-style: dashed; } */"></textarea>
 						</div>
 					</div>
 				</div>
-			</section>
+			</div>
 
 			<!-- RIGHT COLUMN: CIRCUIT BREAKERS & LIVE TESTER -->
 			<aside class="cz-side-col" aria-label="Cầu dao mô-đun và vùng thử nghiệm">
-				<section class="cz-side-card">
+				<section class="cz-side-card" aria-labelledby="cz-breakers-heading">
 					<div class="cz-card-head">
-						<span>BREAKERS // QUICK_ON_OFF</span>
+						<h3 id="cz-breakers-heading">BREAKERS // QUICK_ON_OFF</h3>
 						<span id="cz-breaker-count">4/5 ON</span>
 					</div>
 
@@ -516,9 +770,9 @@
 					</div>
 				</section>
 
-				<section class="cz-side-card cz-test-card">
+				<section class="cz-side-card cz-test-card" aria-labelledby="cz-spring-heading">
 					<div class="cz-card-head">
-						<span>SPRING_PAD // TEST_ZONE</span>
+						<h3 id="cz-spring-heading">SPRING_PAD // TEST_ZONE</h3>
 						<span>LIVE</span>
 					</div>
 					<div class="cz-spring-stage" id="cz-spring-stage">
@@ -526,14 +780,21 @@
 					</div>
 				</section>
 
-				<button type="button" class="btn btn-primary cz-big-apply-btn" id="cz-apply-btn">
-					APPLY
-				</button>
+				<section class="cz-side-card cz-action-card" aria-labelledby="cz-commit-heading">
+					<div class="cz-card-head">
+						<h3 id="cz-commit-heading">OUTPUT // ACTION</h3>
+						<span>UNSAVED</span>
+					</div>
+					<p class="cz-action-note">Xem trước trực tiếp đang bật. Nút này chưa gắn lưu trữ.</p>
+					<button type="button" class="btn btn-primary cz-big-apply-btn" id="cz-apply-btn">
+						APPLY<span class="cz-sr-only"> customization changes</span>
+					</button>
+				</section>
 			</aside>
 		</div>
 
 		<!-- BOTTOM PATCH LOG STRIP -->
-		<footer class="cz-patch-log">
+		<footer class="cz-patch-log" role="status" aria-live="polite" aria-atomic="true">
 			<span class="cz-led" aria-hidden="true"></span>
 			<span id="cz-patch-log-text">
 				&gt; RACK_01 ACTIVE // Live preview bật sẵn (chưa lưu trữ).
