@@ -36,10 +36,12 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-require('dotenv').config();
+require("dotenv").config();
 const express_1 = __importDefault(require("express"));
 const db = __importStar(require("./db"));
+const cors_1 = __importDefault(require("cors"));
 const app = (0, express_1.default)();
+app.use((0, cors_1.default)());
 app.use(express_1.default.json());
 const PORT = process.env.PORT || 3000;
 // ==========================================
@@ -53,14 +55,51 @@ db.initDatabase()
     });
 })
     .catch((err) => {
-    console.error('❌ Failed to start server:', err.message);
+    console.error("❌ Failed to start server:", err.message);
     process.exit(1);
 });
+function getTop(data, num = 3) {
+    return data
+        .sort((a, b) => {
+        return (new Date(b.updated_at).getTime() -
+            new Date(a.updated_at).getTime());
+    })
+        .slice(0, num);
+}
 // ==========================================
 // GÆ
 // ==========================================
-app.get("/item/top", (req, res) => {
-    let itemList = db.getAllItems();
-    res.json(itemList);
+app.get("/items/top", async (req, res) => {
+    try {
+        const itemList = await db.getAllItems();
+        const top = getTop(itemList);
+        res.json(top);
+    }
+    catch (err) {
+        console.error("❌ Failed to fetch items:", err);
+        res.status(500).json({ error: "Failed to fetch items" });
+    }
+});
+app.get("/events/top", async (req, res) => {
+    try {
+        const itemList = await db.getAllEvents();
+        const top = getTop(itemList);
+        res.json(top);
+    }
+    catch (err) {
+        console.error("❌ Failed to fetch items:", err);
+        res.status(500).json({ error: "Failed to fetch items" });
+    }
+});
+app.get("/software/top", async (req, res) => {
+    try {
+        const itemList = await db.getAllSoftware();
+        const top = getTop(itemList);
+        res.json(top);
+    }
+    catch (err) {
+        console.error("❌ Failed to fetch items:", err);
+        res.status(500).json({ error: "Failed to fetch items" });
+    }
 });
 //# sourceMappingURL=app.js.map

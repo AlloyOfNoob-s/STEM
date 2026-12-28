@@ -189,7 +189,6 @@
 }
 
 #home .banner-dots i:hover {
-	transform: scale(1.24);
 	filter: brightness(1.18);
 }
 
@@ -203,10 +202,6 @@
 
 #home .banner-dots i:last-child:hover {
 	box-shadow: 0 0 9px rgba(var(--color-success-rgb, 138, 201, 38), 0.85);
-}
-
-#home .banner-dots i:active {
-	transform: scale(0.84);
 }
 
 #home .banner-dots i:focus-visible {

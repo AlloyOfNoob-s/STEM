@@ -1,193 +1,11 @@
+import { retroPass } from "three/examples/jsm/tsl/display/RetroPassNode.js";
 import type { ApiContentRow, HomeCardKind } from "../types/content";
 
-export const RECENT_EVENTS: ApiContentRow[] = [
-	{
-		id: 1,
-		title: "Workshop Robotics & Cảm Biến Siêu Âm",
-		content: null,
-		metadata: {
-			id: "1",
-			name: "robotics-workshop",
-			date: "2026-11-20",
-			author: ["CLB STEM"],
-			version: "1.0.0",
-			description:
-				"Thực hành lắp ráp khung xe, đọc khoảng cách cảm biến và điều khiển động cơ trực tiếp tại phòng lab CLB.",
-			img: {
-				thumbnail:
-					"https://placehold.co/640x320/081548/a4c8ff?text=ROBOTICS+WORKSHOP",
-			},
-		},
-		created_at: "2026-11-20",
-		updated_at: "2026-11-20",
-	},
-	{
-		id: 2,
-		title: "STEM Build Sprint: Smart Campus",
-		content: null,
-		metadata: {
-			id: "2",
-			name: "stem-hackathon",
-			date: "2026-11-08",
-			author: ["CLB STEM"],
-			version: "1.0.0",
-			description:
-				"Các nhóm lên ý tưởng và làm prototype giải pháp kỹ thuật hỗ trợ học tập và đời sống trường học.",
-			img: {
-				thumbnail:
-					"https://placehold.co/640x320/081548/a4c8ff?text=STEM+HACKATHON",
-			},
-		},
-		created_at: "2026-11-08",
-		updated_at: "2026-11-08",
-	},
-	{
-		id: 3,
-		title: "Kỹ Thuật Hàn Linh Kiện & Kiểm Tra Mạch",
-		content: null,
-		metadata: {
-			id: "3",
-			name: "pcb-soldering-lab",
-			date: "2026-10-25",
-			author: ["CLB STEM"],
-			version: "1.0.0",
-			description:
-				"Hướng dẫn an toàn phòng lab, hàn mạch gọn sạch và đo kiểm tín hiệu bằng đồng hồ vạn năng.",
-			img: {
-				thumbnail:
-					"https://placehold.co/640x320/081548/a4c8ff?text=PCB+SOLDERING+LAB",
-			},
-		},
-		created_at: "2026-10-25",
-		updated_at: "2026-10-25",
-	},
-];
+export let RECENT_EVENTS: ApiContentRow[] = [];
 
-export const RECENT_ITEMS: ApiContentRow[] = [
-	{
-		id: 1,
-		title: "Robot Dò Line PID V2",
-		content: null,
-		metadata: {
-			id: "1",
-			name: "line-follower-v2",
-			date: "2026-11-18",
-			author: ["CLB STEM"],
-			version: "2.1.0",
-			description:
-				"Xe dò đường sử dụng mảng cảm biến hồng ngoại, điều khiển PID mượt và khung cắt laser gọn nhẹ.",
-			img: {
-				thumbnail:
-					"https://placehold.co/640x320/081548/a4c8ff?text=LINE+FOLLOWER+V2",
-			},
-		},
-		created_at: "2026-11-18",
-		updated_at: "2026-11-18",
-	},
-	{
-		id: 2,
-		title: "Trạm Cảm Biến Nhiệt - Ẩm - Ánh Sáng",
-		content: null,
-		metadata: {
-			id: "2",
-			name: "smart-weather-node",
-			date: "2026-11-12",
-			author: ["CLB STEM"],
-			version: "1.0.0",
-			description:
-				"Bộ thu thập dữ liệu môi trường cho lớp học và vườn thực nghiệm, hiển thị thông số trực quan theo thời gian thực.",
-			img: {
-				thumbnail:
-					"https://placehold.co/640x320/081548/a4c8ff?text=SMART+WEATHER+NODE",
-			},
-		},
-		created_at: "2026-11-12",
-		updated_at: "2026-11-12",
-	},
-	{
-		id: 3,
-		title: "Đèn Bàn Tích Hợp Pin & Sạc Solar",
-		content: null,
-		metadata: {
-			id: "3",
-			name: "solar-desk-lamp",
-			date: "2026-10-29",
-			author: ["CLB STEM"],
-			version: "1.0.0",
-			description:
-				"Thiết kế mạch sạc bảo vệ pin an toàn kết hợp điều chỉnh độ sáng nhiều mức cho góc học tập.",
-			img: {
-				thumbnail:
-					"https://placehold.co/640x320/081548/a4c8ff?text=SOLAR+DESK+LAMP",
-			},
-		},
-		created_at: "2026-10-29",
-		updated_at: "2026-10-29",
-	},
-];
+export let RECENT_ITEMS: ApiContentRow[] = [];
 
-export const RECENT_SOFTWARE: ApiContentRow[] = [
-	{
-		id: 1,
-		title: "STEM Lab Serial Monitor",
-		content: null,
-		metadata: {
-			id: "1",
-			name: "stem-serial-monitor",
-			date: "2026-11-22",
-			author: ["CLB STEM"],
-			version: "1.2.0",
-			description:
-				"Công cụ đọc và vẽ đồ thị dữ liệu cổng Serial theo thời gian thực cho các bài lab vi điều khiển.",
-			img: {
-				thumbnail:
-					"https://placehold.co/640x320/081548/a4c8ff?text=SERIAL+MONITOR",
-			},
-		},
-		created_at: "2026-11-22",
-		updated_at: "2026-11-22",
-	},
-	{
-		id: 2,
-		title: "Line-PID Tuner CLI",
-		content: null,
-		metadata: {
-			id: "2",
-			name: "pid-tuner-cli",
-			date: "2026-11-10",
-			author: ["CLB STEM"],
-			version: "1.0.0",
-			description:
-				"Tiện ích dòng lệnh hỗ trợ tinh chỉnh hệ số P, I, D và lưu nhanh cấu hình cho robot dò line.",
-			img: {
-				thumbnail:
-					"https://placehold.co/640x320/081548/a4c8ff?text=PID+TUNER+CLI",
-			},
-		},
-		created_at: "2026-11-10",
-		updated_at: "2026-11-10",
-	},
-	{
-		id: 3,
-		title: "Weather Node Dashboard",
-		content: null,
-		metadata: {
-			id: "3",
-			name: "weather-dashboard",
-			date: "2026-10-30",
-			author: ["CLB STEM"],
-			version: "0.9.5",
-			description:
-				"Giao diện theo dõi nhiệt độ, độ ẩm và ánh sáng từ trạm cảm biến IoT nội bộ của CLB.",
-			img: {
-				thumbnail:
-					"https://placehold.co/640x320/081548/a4c8ff?text=WEATHER+DASHBOARD",
-			},
-		},
-		created_at: "2026-10-30",
-		updated_at: "2026-10-30",
-	},
-];
+export let RECENT_SOFTWARE: ApiContentRow[] = [];
 
 const CTA_LABELS: Record<HomeCardKind, string> = {
 	event: "Đọc chi tiết",
@@ -195,7 +13,10 @@ const CTA_LABELS: Record<HomeCardKind, string> = {
 	software: "Xem phần mềm",
 };
 
-function createCardElement(row: ApiContentRow, kind: HomeCardKind): HTMLElement {
+function createCardElement(
+	row: ApiContentRow,
+	kind: HomeCardKind,
+): HTMLElement {
 	const meta = row.metadata;
 	const article = document.createElement("article");
 	article.className = "recent-event-item";
@@ -245,6 +66,35 @@ function renderCardList(
 	container.replaceChildren(fragment);
 }
 
+async function getData(): Promise<Record<string, any>> {
+	try {
+		const [itemRes, eventRes, softwareRes] = await Promise.all([
+			fetch("http://localhost:3000/items/top"),    // Make sure these match your backend routes!
+			fetch("http://localhost:3000/events/top"),
+			fetch("http://localhost:3000/software/top")
+		]);
+
+		if (itemRes.ok && eventRes.ok && softwareRes.ok) {
+			const [items, events, software] = await Promise.all([
+				itemRes.json(),
+				eventRes.json(),
+				softwareRes.json()
+			]);
+
+			return { items, events, software };
+		} else {
+			console.error("❌ Failed to fetch data. Statuses:", {
+				items: itemRes.status,
+				events: eventRes.status,
+				software: softwareRes.status
+			});
+			return {};
+		}
+	} catch (error) {
+		console.error("❌ Failed to fetch data:", error);
+		return {};
+	}
+}
 export interface HomeListsOptions {
 	events?: ApiContentRow[];
 	items?: ApiContentRow[];
@@ -270,6 +120,8 @@ export function initHomeLists(
 	const itemsCountEl = document.getElementById("recent-items-count");
 	const softwareCountEl = document.getElementById("recent-software-count");
 
+	getData();
+
 	const setEvents = (events: ApiContentRow[]) => {
 		renderCardList(eventsListEl, events, "event");
 		if (eventsCountEl) {
@@ -291,11 +143,24 @@ export function initHomeLists(
 		}
 	};
 
+	(async () => {
+        const data = await getData();
+        if (data) {
+            setItems(data.items);
+            setEvents(data.events);
+            setSoftware(data.software);
+        } else {
+            setItems([]);
+            setEvents([]);
+            setSoftware([]);
+        }
+    })();
+
 	const onClick = (e: Event) => {
 		if (!options.onSelect) return;
-		const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(
-			".recent-event-btn[data-id]",
-		);
+		const btn = (
+			e.target as HTMLElement | null
+		)?.closest<HTMLButtonElement>(".recent-event-btn[data-id]");
 		if (!btn?.dataset.id) return;
 		const id = Number(btn.dataset.id);
 		if (!Number.isFinite(id)) return;
