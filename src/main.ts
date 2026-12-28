@@ -23,7 +23,8 @@ import { initItemCrtTv } from "./features/itemCrtTv";
 import { initRenda } from "./features/renda";
 import { initSoftwareCartridges } from "./features/sofware";
 import { initContactTransceiver } from "./features/contact";
-import { initCustomizePlayground } from "./features/customize"
+import { initCustomizePlayground } from "./features/customize";
+import { initHomeLists } from "./features/homeLists";
 
 const EXPECTED_SEAL_HASH =
 	"1FE96C238331B209CECF8C1593E77E8B20615DEF1B603293EBEBFD7D71B38E54";
@@ -70,6 +71,7 @@ function startApp() {
 	const stopSpacerGlide = initSpacerGlide(contentEl, spacerEl);
 
 	initLayoutTabs(contentEl, layoutNavEl);
+	const homeLists = initHomeLists();
 	initAuthMenu();
 	initActivityCli({
 		onNavigate: (target) => sectionNav.changePage(target),
@@ -90,6 +92,7 @@ function startApp() {
 	return () => {
 		disposed = true;
 		stopSpacerGlide();
+		homeLists.destroy();
 		void rendaPromise.then((cleanup) => cleanup());
 	};
 }

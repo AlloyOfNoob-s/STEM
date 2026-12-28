@@ -173,6 +173,103 @@
 	background-color: var(--color-success, #8ac926);
 }
 
+/* Interactive window controls on Home tab */
+#home .banner-dots {
+	align-items: center;
+}
+
+#home .banner-dots i {
+	width: 12px;
+	height: 12px;
+	cursor: pointer;
+	transition:
+		transform 0.2s var(--ease-spring, cubic-bezier(0.075, 0.82, 0.165, 1.5)),
+		box-shadow 0.2s ease,
+		filter 0.2s ease;
+}
+
+#home .banner-dots i:hover {
+	transform: scale(1.24);
+	filter: brightness(1.18);
+}
+
+#home .banner-dots i:first-child:hover {
+	box-shadow: 0 0 9px rgba(var(--color-danger-rgb, 255, 89, 94), 0.85);
+}
+
+#home .banner-dots i:nth-child(2):hover {
+	box-shadow: 0 0 9px rgba(255, 202, 58, 0.85);
+}
+
+#home .banner-dots i:last-child:hover {
+	box-shadow: 0 0 9px rgba(var(--color-success-rgb, 138, 201, 38), 0.85);
+}
+
+#home .banner-dots i:active {
+	transform: scale(0.84);
+}
+
+#home .banner-dots i:focus-visible {
+	outline: 2px solid #ffca3a;
+	outline-offset: 2px;
+}
+
+#home .banner-container,
+#home .recent-events-box {
+	transition:
+		transform 0.3s var(--ease-spring, cubic-bezier(0.075, 0.82, 0.165, 1.5)),
+		opacity 0.25s ease,
+		border-color 0.25s ease,
+		box-shadow 0.28s ease;
+}
+
+#home .banner-body,
+#home .recent-events-list {
+	transform-origin: top center;
+	transition:
+		opacity 0.22s ease,
+		transform 0.26s var(--ease-spring, cubic-bezier(0.075, 0.82, 0.165, 1.5));
+}
+
+#home .is-win-minimized .banner-body,
+#home .is-win-minimized .recent-events-list,
+#home .is-win-closed .banner-body,
+#home .is-win-closed .recent-events-list {
+	display: none;
+}
+
+#home .is-win-minimized .banner-header,
+#home .is-win-minimized .recent-events-header,
+#home .is-win-closed .banner-header,
+#home .is-win-closed .recent-events-header {
+	border-bottom-color: transparent;
+}
+
+#home .is-win-closed {
+	opacity: 0.52;
+	transform: scale(0.985);
+	border-color: rgba(var(--color-danger-rgb, 255, 89, 94), 0.65);
+}
+
+#home .is-win-expanded {
+	transform: scale(1.015);
+	border-color: var(--color-success, #8ac926);
+	box-shadow:
+		0 18px 42px rgba(0, 0, 0, 0.5),
+		0 0 26px rgba(var(--color-success-rgb, 138, 201, 38), 0.24);
+	z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#home .banner-dots i,
+	#home .banner-container,
+	#home .recent-events-box,
+	#home .banner-body,
+	#home .recent-events-list {
+		transition: none;
+	}
+}
+
 .banner-status {
 	color: var(--color-success, #8ac926);
 	letter-spacing: 0.08em;

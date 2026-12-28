@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",                      // Use modern JavaScript features
+    "module": "commonjs",                    // Standard module system for Node.js
+    "lib": ["ES2020"],                       // Include ES2020 library definitions
+    "outDir": "./dist",                      // Output compiled JavaScript to the 'dist' folder
+    "rootDir": "./",                         // Look for TypeScript files in the current directory
+    "strict": true,                          // Enable strict type-checking (highly recommended)
+    "esModuleInterop": true,                 // Allows 'import express from "express"' instead of 'require'
+    "skipLibCheck": true,                    // Skip type checking of declaration files (speeds up compile)
+    "forceConsistentCasingInFileNames": true,// Disallow inconsistently-cased references to the same file
+    "resolveJsonModule": true,               // Allows importing .json files
+    "declaration": true,                     // Generate .d.ts files for your code
+    "declarationMap": true,                  // Generate sourcemaps for d.ts files
+    "sourceMap": true                        // Generate sourcemaps for debugging
+  },
+  "include": ["**/*.ts"],                    // Include all .ts files in the project
+  "exclude": ["node_modules", "dist"]        // Ignore these folders
+}
