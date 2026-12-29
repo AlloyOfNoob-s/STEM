@@ -152,7 +152,25 @@ async function nukeAndSeed() {
         const events = [
             {
                 title: "Phiên Lab Điều Khiển Động Cơ",
-                content: "Căn chỉnh PID, đọc dữ liệu cảm biến siêu âm và gỡ lỗi phần cứng trực tiếp.",
+                content: [
+                    "## Motor Control Lab",
+                    "",
+                    "Hands-on session covering **PID tuning** and `HC-SR04` ranging.",
+                    "",
+                    "- Bring a laptop with Arduino IDE installed",
+                    "- Teams of 2–3 people",
+                    "- Kits provided by the club",
+                    "",
+                    "```cpp",
+                    "float pid(float err) {",
+                    "  return kp * err + ki * sum + kd * delta;",
+                    "}",
+                    "```",
+                    "",
+                    "> Location: STEM Lab — 14:00",
+                    "",
+                    "[Sign-up form](https://example.com/signup)",
+                ].join("\n"),
                 metadata: {
                     id: "ACT-01",
                     name: "Phiên Lab Điều Khiển Động Cơ",

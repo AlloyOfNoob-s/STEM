@@ -68,3 +68,29 @@ app.get("/software/top", async (req, res) => {
 		res.status(500).json({ error: "Failed to fetch items" });
 	}
 });
+app.get("/item", async (req, res) => {
+	try {
+		const item = await db.getAllItems();
+		res.json(item);
+	} catch (err) {
+		console.error("❌ Failed to fetch item:", err);
+  }
+});
+app.get("/event", async (req, res) => {
+	try {
+		const event = await db.getAllEvents();
+		res.json(event);
+	} catch (err) {
+		console.error("❌ Failed to fetch event:", err);
+		res.status(500).json({ error: "Failed to fetch event" });
+  }
+});
+app.get("/software", async (req, res) => {
+	try {
+		const software = await db.getAllSoftware();
+		res.json(software);
+	} catch (err) {
+		console.error("❌ Failed to fetch software:", err);
+		res.status(500).json({ error: "Failed to fetch software" });
+  }
+});
